@@ -1,0 +1,74 @@
+title: Daily Boss Base Mod
+description: Starts game on the Station of Calling, skipping the dream-weapon choice to allow player to navigate menu before the boss and gather a few levels from the Bulky Vendors.
+assets:
+- name: scripts/SoC ROM.lua
+  method: copy
+  source:
+  - name: SoC ROM.lua
+- name: 00common.bdx
+  method: bdscript
+  source:
+  - name: 00common.bdscript
+- name: 00progress.bin
+  method: binarc
+  source:
+  - name: zz
+    type: list
+    method: copy
+    source:
+    - name: 00progress.bin/zz.bin
+  - name: tt
+    type: list
+    method: copy
+    source:
+    - name: 00progress.bin/tt.bin
+  - name: wlds
+    type: list
+    method: copy
+    source:
+    - name: 00progress.bin/wlds.bin
+- name: ard/tt32.ard
+  multi:
+  - name: ard/jp/tt32.ard
+  - name: ard/us/tt32.ard
+  - name: ard/fr/tt32.ard
+  - name: ard/gr/tt32.ard
+  - name: ard/it/tt32.ard
+  - name: ard/sp/tt32.ard
+  method: binarc
+  source:
+  - name: evt
+    type: areadatascript
+    method: areadatascript
+    source:
+    - name: ard/tt32/evt.script
+- name: ard/tt33.ard
+  multi:
+  - name: ard/jp/tt33.ard
+  - name: ard/us/tt33.ard
+  - name: ard/fr/tt33.ard
+  - name: ard/gr/tt33.ard
+  - name: ard/it/tt33.ard
+  - name: ard/sp/tt33.ard
+  method: binarc
+  source:
+  - name: map
+    type: areadatascript
+    method: areadatascript
+    source:
+    - name: ard/tt33/map.script
+  - name: btl
+    type: areadatascript
+    method: areadatascript
+    source:
+    - name: ard/tt33/btl.script
+  - name: evt
+    type: areadatascript
+    method: areadatascript
+    source:
+    - name: ard/tt33/evt.script
+  - name: b_14
+    type: areadataspawn
+    method: spawnpoint
+    source:
+    - name: ard/tt33/b_14.yml

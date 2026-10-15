@@ -1,0 +1,36 @@
+---
+WorkSize: 0
+StackSize: 512
+TempSize: 512
+Triggers:
+- Key: 9
+  Addr: GAMEOVER
+- Key: 8
+  Addr: PROGRESS_CALLBACK
+- Key: 7
+  Addr: NEWGAME
+Name: 00common
+
+---
+ section .text
+GAMEOVER:
+ ret
+PROGRESS_CALLBACK:
+ popToSp 0
+ ret
+NEWGAME:
+ pushImm 2048
+ syscall 0, 14 ; trap_progress_set_flag (1 in, 0 out)
+ pushImm 1
+ pushImm 41
+ pushImm 0
+ syscall 0, 75 ; trap_saveram_set_weapon (3 in, 0 out)
+ pushImm 2
+ pushImm 75
+ pushImm 0
+ syscall 0, 75 ; trap_saveram_set_weapon (3 in, 0 out)
+ pushImm 3
+ pushImm 49
+ pushImm 0
+ syscall 0, 75 ; trap_saveram_set_weapon (3 in, 0 out)
+ ret
