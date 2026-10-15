@@ -34,11 +34,11 @@ local function getVersion()
 			Slot = 0x2A23598
 		else
 			gameVersion = -1
-			print("Station of Calling: unsupported PC game version; starting stats will not be applied.")
+			print("Unsupported PC game version")
 		end
 	else
 		gameVersion = -1
-		print("Station of Calling: unsupported game or Lua engine; starting stats will not be applied.")
+		print("Unsupported game or Lua engine")
 	end
 end
 
@@ -61,6 +61,8 @@ function _OnFrame()
 		WriteShort(Save + 0x4270, 0x1FF)
 		WriteShort(Save + 0x4274, 0x1FF)
 		WriteByte(Save + 0x49F0, ReadByte(Save + 0x49F0) | 0x03)
+		-- Level
+		WriteInt(Save + 0x3724, {{level}})
 		-- Abilities
 		seededAbilities()
 	end
