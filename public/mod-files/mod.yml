@@ -1,5 +1,5 @@
-title: Daily Boss Base Mod
-description: Starts game on the Station of Calling, skipping the dream-weapon choice to allow player to navigate menu before the boss and gather a few levels from the Bulky Vendors.
+title: Daily Boss Mod
+description: Starts game on the Station of Calling to allow player to navigate menu before the boss and gather a few levels from the Bulky Vendors.
 assets:
 - name: scripts/SoC ROM.lua
   method: copy

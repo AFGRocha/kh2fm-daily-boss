@@ -1,0 +1,8 @@
+[
+    { "name": "Fire", "hex": "0x3594"},
+    { "name": "Blizzard", "hex": "0x3595"},
+    { "name": "Thunder", "hex": "0x3596"},
+    { "name": "Cure", "hex": "0x3597"},
+    { "name": "Magnet", "hex": "0x35CF"},
+    { "name": "Reflect", "hex": "0x35D0"}
+]

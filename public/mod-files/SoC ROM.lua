@@ -1,6 +1,6 @@
-LUAGUI_NAME = "Daily Boss Base Mod"
+LUAGUI_NAME = "Daily Boss Mod"
 LUAGUI_AUTH = "Daiki, based on GoA made by SonicShadowSilver2"
-LUAGUI_DESC = "Starts game on the Station of Calling, skipping the dream-weapon choice to allow player to navigate menu before the boss and gather a few levels from the Bulky Vendors."
+LUAGUI_DESC = "Starts game on the Station of Calling to allow player to navigate menu before the boss and gather a few levels from the Bulky Vendors."
 
 local gameVersion
 local Now
@@ -70,9 +70,3 @@ end
 
 
 function seededAbilities()
-WriteShort(Save + 0x2544, 0x808A)
-WriteShort(Save + 0x2546, 0x822F)
-WriteShort(Save + 0x2548, 0x810A)
-WriteShort(Save + 0x2550, 0x8108)
-WriteByte(Save + 0x35D0, 3)
-end

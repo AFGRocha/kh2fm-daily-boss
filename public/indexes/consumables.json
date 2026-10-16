@@ -1,0 +1,13 @@
+[
+    { "name": "Potion", "hex": "0x3580"},
+    { "name": "Hi-Potion", "hex": "0x3581"},
+    { "name": "Ether", "hex": "0x3582"},
+    { "name": "Elixir", "hex": "0x3583"},
+    { "name": "Mega-Potion", "hex": "0x3584"},
+    { "name": "Mega-Ether", "hex": "0x3585"},
+    { "name": "Megalixir", "hex": "0x3586"},
+    { "name": "Power Boost", "hex": "0x3666"},
+    { "name": "Magic Boost","hex": "0x3667"},
+    { "name": "Defense Boost", "hex": "0x3668"},
+    { "name": "AP Boost", "hex": "0x3669"}
+]

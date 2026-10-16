@@ -1,0 +1,11 @@
+[
+    { "name": "Baseball Charm", "hex": "0x36C0" },
+    { "name": "Lamp Charm", "hex": "0x36C4" },
+    { "name": "Ukulele Charm", "hex": "0x36C0" },
+    { "name": "Feather Charm", "hex": "0x36C4" },
+    { "name": "Valor Form", "hex": "0x36C0" },
+    { "name": "Wisdom Form", "hex": "0x36C0" },
+    { "name": "Limit Form", "hex": "0x36CA" },
+    { "name": "Master Form", "hex": "0x36C0" },
+    { "name": "Final Form", "hex": "0x36C0" }
+]

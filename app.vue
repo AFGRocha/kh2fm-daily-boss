@@ -1,17 +1,50 @@
 <template>
   <h1>{{ message }}</h1>
-  <button @click="generate">Generate</button>
+  <!-- <button @click="generate">Generate</button> -->
   <h2>{{ fight }}</h2>
-  <h3>{{ script }}</h3>
+  <h2>Keyblade</h2>
+  <h3>-{{ usedKeyblade }}</h3>
+  <h2>Items</h2>
+  <div v-for="value in usedItems">
+    <h3>-{{ value }}</h3>
+  </div>
+  <h2>Armor</h2>
+  <div v-for="value in usedArmor">
+    <h3>-{{ value }}</h3>
+  </div>
+  <h2>Acessories</h2>
+  <div v-for="value in usedAcessories">
+    <h3>-{{ value }}</h3>
+  </div>
+  <h2>Magic</h2>
+  <div v-for="value in usedMagic">
+    <h3>-{{ value }}</h3>
+  </div>
+  <div v-for="value in usedDrives">
+    <h3>-{{ value }}</h3>
+  </div>
+  <h2>Sora Abilities</h2>
+  <div v-for="value in usedSoraAbilities">
+    <h3>-{{ value }}</h3>
+  </div>
+  <button @click="download">Download</button>
 </template>
 
 <script setup>
 import { ref } from 'vue'
 import JSZip from 'jszip'
 
-const message = ref('O Daiki é ganda maluco')
+const message = ref('KH2FM Daily Boss Alpha Test')
 let fight = ref("")
-let script = ref("")
+let usedKeyblade = ref("")
+let usedItems = ref([])
+let usedArmor = ref([])
+let usedAcessories = ref([])
+let usedMagic = ref([])
+let usedDrives = ref([])
+let usedSoraAbilities = ref([])
+
+let downloadLink = ref(null)
 
 const bosses = [
     // {
@@ -322,74 +355,181 @@ const bosses = [
     }
 ]
 
+
+onMounted(() => {
+  console.log(`the component is now mounted.`)
+  generate();
+})
+
+
 async function generate() {
-  const files = [
-    '00battle.bin/BonsList.yml',
-    '00battle.bin/Btlv.bin',
-    '00battle.bin/EmpList.yml',
-    '00battle.bin/PlrpList.yml',
-    '00progress.bin/tt.bin',
-    '00progress.bin/wlds.bin',
-    '00progress.bin/zz.bin',
-    'ard/tt32/evt.script',
-    'ard/tt33/b_14.yml',
-    'ard/tt33/btl.script',
-    'ard/tt33/evt.script',
-    'ard/tt33/map.script',
-    '00common.bds.script',
-    'mod.yml',
-    'SoC ROM.lua'
-  ]
-  const daily = bosses[Math.floor(Math.random() * bosses.length)]
-  fight.value = daily.name
-  
-  const luaFile = '/mod-files/' + encodeURIComponent('SoC ROM.lua')
-  const openkhScriptFile = '/mod-files/ard/tt33/' + encodeURIComponent('btl.script')
+    const files = [
+        '00battle.bin/BonsList.yml',
+        '00battle.bin/Btlv.bin',
+        '00battle.bin/EmpList.yml',
+        '00battle.bin/PlrpList.yml',
+        '00progress.bin/tt.bin',
+        '00progress.bin/wlds.bin',
+        '00progress.bin/zz.bin',
+        'ard/tt32/evt.script',
+        'ard/tt33/b_14.yml',
+        'ard/tt33/btl.script',
+        'ard/tt33/evt.script',
+        'ard/tt33/map.script',
+        '00common.bds.script',
+        'mod.yml',
+        'SoC ROM.lua'
+    ]
+    const daily = bosses[Math.floor(Math.random() * (bosses.length - 1))]
+    const keyblades = await fetch ("/indexes/keyblade.json").then(function(response) { return response.json(); })
+    const consumables = await fetch ("/indexes/consumables.json").then(function(response) { return response.json(); })
+    const armor = await fetch ("/indexes/armor.json").then(function(response) { return response.json(); })
+    const acessories = await fetch ("/indexes/acessories.json").then(function(response) { return response.json(); })
+    const magic = await fetch ("/indexes/magic.json").then(function(response) { return response.json(); })
+    const drives = await fetch ("/indexes/drive.json").then(function(response) { return response.json(); })
+    const soraAbilities = await fetch ("/indexes/sora.json").then(function(response) { return response.json(); })
 
-  const luaResponse = await fetch(luaFile)
-  let luaContent = await luaResponse.text()
-  luaContent = luaContent.replace('{{level}}', daily.battleLevel);
+    fight.value = daily.name
 
-  const openkhResponse = await fetch(openkhScriptFile)
-  let openkhContent = await openkhResponse.text()
-  openkhContent = openkhContent.replace('{{world}}', daily.world);
-  openkhContent = openkhContent.replace('{{local}}', daily.localSet);
+    const luaFile = '/mod-files/' + encodeURIComponent('SoC ROM.lua')
+    const openkhScriptFile = '/mod-files/ard/tt33/' + encodeURIComponent('btl.script')
 
-  const zip = new JSZip()
+    const luaResponse = await fetch(luaFile)
+    let luaContent = await luaResponse.text()
+    luaContent = luaContent.replace('{{level}}', daily.battleLevel);
 
-  for (const path of files) {
+    const openkhResponse = await fetch(openkhScriptFile)
+    let openkhContent = await openkhResponse.text()
+    openkhContent = openkhContent.replace('{{world}}', daily.world);
+    openkhContent = openkhContent.replace('{{local}}', daily.localSet);
+
+
+    // Seed Keyblade (WriteByte)
+    const dailyKeyblade = keyblades[Math.floor(Math.random() * (keyblades.length - 1))]
+    usedKeyblade.value = dailyKeyblade.name
+
+    luaContent+=`\nWriteByte(Save + ${dailyKeyblade.hex}, 1)`
+
+    //Seed Consumable items (WriteByte)
+    //TODO: fix duplicates not being given
+    const itemAmount = Math.floor(Math.random() * 10 + 1)
+    for (let i = 0; i < itemAmount; i++) {
+        const item = consumables[Math.floor(Math.random() * (consumables.length - 1))]
+        if(usedItems.value.includes(item.name)) {
+            continue
+        }
+        usedItems.value.push(item.name)
+        luaContent+=`\nWriteByte(Save + ${item.hex}, 1)`
+    }
+
+    //Seed Armor (WriteByte)
+    //TODO: give sora armor slots
+    const armorAmount = 1 // Math.floor(Math.random() * 10 + 1)
+    for (let i = 0; i < armorAmount; i++) {
+        const item = armor[Math.floor(Math.random() * (armor.length - 1))]
+        if(usedArmor.value.includes(item.name)) {
+            continue
+        }
+        usedArmor.value.push(item.name)
+        luaContent+=`\nWriteByte(Save + ${item.hex}, 1)`
+    }
+
+    //Seed Acessories (WriteByte)
+    //TODO: give sora acessory slots
+    const acessoryAmount = 1 // Math.floor(Math.random() * 10 + 1)
+    for (let i = 0; i < acessoryAmount; i++) {
+        const item = acessories[Math.floor(Math.random() * (acessories.length - 1))]
+        if(usedAcessories.value.includes(item.name)) {
+            continue
+        }
+        usedAcessories.value.push(item.name)
+        luaContent+=`\nWriteByte(Save + ${item.hex}, 1)`
+    }
+
+    //Seed Magic (WriteByte)
+    //TODO: show proper names 
+    const magicAmount = Math.floor(Math.random() * (magic.length + 1))
+    const magicController = []
+    for (let i = 0; i < magicAmount; i++) {
+        const item = magic[Math.floor(Math.random() * (magic.length - 1))]
+        const magicTier = Math.floor(Math.random() * 3) + 1;
+        if(magicController.includes(item.name)) {
+            continue
+        }
+        magicController.push(item.name)
+        usedMagic.value.push(item.name + ' x' + magicTier)
+        luaContent+=`\nWriteByte(Save + ${item.hex}, ${magicTier})`
+    }
+
+    //Seed Drive (WriteByte) they seem to work differently
+    //TODO: give sora drive slots
+    // const driveAmount = Math.floor(Math.random() * (drives.length + 1))
+    // for (let i = 0; i < driveAmount; i++) {
+    //     const item = drives[Math.floor(Math.random() * (drives.length - 1))]
+    //     usedDrives.value.push(item.name)
+    //     luaContent+=`\nWriteByte(Save + ${item.hex}, 1)`
+    // }
+
+    //Seed Sora Abilities (WriteShort)
+    const soraAbilitiesAmount = Math.floor(Math.random() * 75 + 5)
+    let soraHex = 0x2544
+    for (let i = 0; i < soraAbilitiesAmount; i++) {
+        const ability = soraAbilities[Math.floor(Math.random() * (soraAbilities.length - 1))]
+        if (usedSoraAbilities.value.includes(ability.name)) {
+            continue
+        }
+        usedSoraAbilities.value.push(ability.name)
+        luaContent+=`\nWriteShort(Save + ${soraHex}, ${ability.hex})`
+        soraHex += 2
+    }
+
+    // Debug build
+    // luaContent+=`\nWriteShort(Save + 0x2544, 0x808A)`
+    // luaContent+=`\nWriteShort(Save + 0x2546, 0x822F)`
+    // luaContent+=`\nWriteShort(Save + 0x2548, 0x810A)`
+    //luaContent+=`\nWriteByte(Save + 0x35D0, 3)`
+
+    luaContent+=`\nend`
+
+    //Zipping Mod
+    const zip = new JSZip()
+
+    for (const path of files) {
     if (path === 'SoC ROM.lua') {
-      zip.file(path, luaContent)
-      continue
+        zip.file(path, luaContent)
+        continue
     }
 
     if (path === 'ard/tt33/btl.script') {
-      zip.file(path, openkhContent)
-      continue
+        zip.file(path, openkhContent)
+        continue
     }
 
     const response = await fetch(
-      '/mod-files/' + path.split('/').map(encodeURIComponent).join('/')
+        '/mod-files/' + path.split('/').map(encodeURIComponent).join('/')
     )
 
     if (!response.ok) {
-      throw new Error(`Failed to load ${path}`)
+        throw new Error(`Failed to load ${path}`)
     }
 
     zip.file(path, await response.arrayBuffer())
-  }
+    }
 
-  const blob = await zip.generateAsync({
+    const blob = await zip.generateAsync({
     type: 'blob',
     compression: 'DEFLATE'
-  })
+    })
 
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = 'openkh-stuff.zip'
-  link.click()
+   downloadLink.value = URL.createObjectURL(blob) 
   
+}
+
+function download() {
+    const link = document.createElement('a')
+    link.href = downloadLink.value
+    link.download = 'DailyBoss.zip'
+    link.click()
 }
 </script>
 
