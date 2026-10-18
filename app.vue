@@ -1,32 +1,39 @@
 <template>
-  <h1>{{ message }}</h1>
-  <!-- <button @click="generate">Generate</button> -->
-  <h2>{{ fight }}</h2>
-  <h2>Keyblade</h2>
-  <h3>-{{ usedKeyblade }}</h3>
-  <h2>Items</h2>
-  <div v-for="value in usedItems">
-    <h3>-{{ value }}</h3>
-  </div>
-  <h2>Armor</h2>
-  <div v-for="value in usedArmor">
-    <h3>-{{ value }}</h3>
-  </div>
-  <h2>Acessories</h2>
-  <div v-for="value in usedAcessories">
-    <h3>-{{ value }}</h3>
-  </div>
-  <h2>Magic</h2>
-  <div v-for="value in usedMagic">
-    <h3>-{{ value }}</h3>
-  </div>
-  <div v-for="value in usedDrives">
-    <h3>-{{ value }}</h3>
-  </div>
-  <h2>Sora Abilities</h2>
-  <div v-for="value in usedSoraAbilities">
-    <h3>-{{ value }}</h3>
-  </div>
+    <h1>{{ message }}</h1>
+    <div class="info-grid">
+        <div>
+            <h2>{{ fight }}</h2>
+        </div>
+        <div class="seeded-table">
+            <div class="seeded-inventory">
+                <div class="seeded-weapons">
+                    <span class="weapon-label">Weapon</span><span class="seeded-weapon-name"><img height="29" width="21" src="/assets/icons/keyblade_icon.png">{{ usedKeyblade }}</span>
+                </div>
+                <div class="seeded-armor" v-for="value in usedArmor">
+                    <span class="armor-label">Armor</span><span class="seeded-armor-name"><img height="26" width="27" src="/assets/icons/armor_icon.png">{{ value }}</span>
+                </div>
+                <div class="seeded-accessories" v-for="value in usedAcessories">
+                    <span class="accessory-label">Accessory</span><span class="seeded-accessory-name"><img height="26" width="28" src="/assets/icons/accessory_icon.png">{{ value }}</span>
+                </div>
+                <div class="seeded-items" v-for="value in usedItems">
+                    <span class="item-label">Item</span><span class="seeded-item-name"><img height="29" width="20" src="/assets/icons/item_icon.png">{{ value }}</span>
+                </div>
+            </div>
+            <h2>Magic</h2>
+            <div v-for="value in usedMagic">
+                <h3>-{{ value }}</h3>
+            </div>
+            <div v-for="value in usedDrives">
+                <h3>-{{ value }}</h3>
+            </div>
+            <h2>Sora Abilities</h2>
+            <div v-for="value in usedSoraAbilities">
+                <h3>-{{ value }}</h3>
+            </div>
+        </div>
+    </div>
+  
+
   <button @click="download">Download</button>
 </template>
 
@@ -537,5 +544,181 @@ function download() {
 button, a {
   display: block;
   margin-bottom: 1em;
+}
+
+@font-face {
+    font-family: 'DFPW5';
+    src: url('fonts/DFPW5_EUR.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'KH2MENU';
+    src: url('fonts/KH2_ALL_MENU_I.TTF') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+h1 {
+    font-family: 'KH2MENU', sans-serif;
+    font-size: 30px;
+    color: #fff;
+    text-shadow: 2px 2px 4px #000000;
+}
+
+.info-grid {
+    display: flex;
+    gap: 30rem;
+    height: 80vh;
+    width: 100%;
+    font-family: 'DFPW5', sans-serif;
+    text-shadow: 2px 2px 4px #000000;
+}
+
+.seeded-table {
+    overflow-y: scroll;
+    background-color: #1a1a1a;
+    font-size: 20px;
+}
+
+.seeded-weapons {
+    background-color: #280000;
+    color: #fff;
+    border-radius: 50px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+}
+
+.seeded-weapon-name {
+    background-color: #3f0400;
+    height: 46px;
+    width: 300px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+    gap: 10px;
+    margin-left: -13px;
+}
+
+.weapon-label {
+    color: #fc8b7b;
+    background-color: #571109;
+    height: 46px;
+    width: 130px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 30px;
+    clip-path: polygon(0% 0%, 75% 0%, 90% 50%, 75% 100%, 0% 100%);
+}
+
+.seeded-armor {
+    background-color: #251b00;
+    color: #fff;
+    border-radius: 50px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+}
+
+.seeded-armor-name {
+    background-color: #3b2d00;
+    height: 46px;
+    width: 300px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    padding-left: 18px;
+    gap: 8px;
+    margin-left: -13px;
+}
+
+
+.armor-label {
+    color: #ffe853;
+    background-color: #695500;
+    height: 46px;
+    width: 130px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 30px;
+    clip-path: polygon(0% 0%, 75% 0%, 90% 50%, 75% 100%, 0% 100%);
+}
+
+.seeded-accessories {
+    background-color: #011023;
+    color: #fff;
+    border-radius: 50px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+}
+
+
+.seeded-accessory-name {
+    background-color: #011b3c;
+    height: 46px;
+    width: 300px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    padding-left: 18px;
+    gap: 8px;
+    margin-left: -13px;
+}
+
+.accessory-label {
+    color: #57bbf7;
+    background-color: #002168;
+    height: 46px;
+    width: 130px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 30px;
+    clip-path: polygon(0% 0%, 75% 0%, 90% 50%, 75% 100%, 0% 100%);
+}
+
+.seeded-items {
+    background-color: #00180a;
+    color: #fff;
+    border-radius: 50px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+}
+
+
+.seeded-item-name {
+    background-color: #002911;
+    height: 46px;
+    width: 300px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    padding-left: 22px;
+    gap: 10px;
+    margin-left: -13px;
+}
+
+.item-label {
+    color: #22d320;
+    background-color: #005615;
+    height: 46px;
+    width: 130px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 30px;
+    clip-path: polygon(0% 0%, 75% 0%, 90% 50%, 75% 100%, 0% 100%);
 }
 </style>
