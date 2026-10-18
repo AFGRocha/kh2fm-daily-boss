@@ -6,29 +6,32 @@
         </div>
         <div class="seeded-table">
             <div class="seeded-inventory">
-                <div class="seeded-weapons">
-                    <span class="weapon-label">Weapon</span><span class="seeded-weapon-name"><img height="29" width="21" src="/assets/icons/keyblade_icon.png">{{ usedKeyblade }}</span>
+                <div class="game-object-row seeded-weapons">
+                    <span class="game-object-type weapon-label">Weapon</span><span class="game-object-name seeded-weapon-name"><img height="29" width="21" src="/assets/icons/keyblade_icon.png">{{ usedKeyblade }}</span>
                 </div>
-                <div class="seeded-armor" v-for="value in usedArmor">
-                    <span class="armor-label">Armor</span><span class="seeded-armor-name"><img height="26" width="27" src="/assets/icons/armor_icon.png">{{ value }}</span>
+                <div class="game-object-row seeded-armor" v-for="value in usedArmor">
+                    <span class="game-object-type armor-label">Armor</span><span class="game-object-name seeded-armor-name"><img height="26" width="27" src="/assets/icons/armor_icon.png">{{ value }}</span>
                 </div>
-                <div class="seeded-accessories" v-for="value in usedAcessories">
-                    <span class="accessory-label">Accessory</span><span class="seeded-accessory-name"><img height="26" width="28" src="/assets/icons/accessory_icon.png">{{ value }}</span>
+                <div class="game-object-row seeded-accessories" v-for="value in usedAcessories">
+                    <span class="game-object-type accessory-label">Accessory</span><span class="game-object-name seeded-accessory-name"><img height="26" width="28" src="/assets/icons/accessory_icon.png">{{ value }}</span>
                 </div>
-                <div class="seeded-items" v-for="value in usedItems">
-                    <span class="item-label">Item</span><span class="seeded-item-name"><img height="29" width="20" src="/assets/icons/item_icon.png">{{ value }}</span>
+                <div class="game-object-row seeded-items" v-for="value in usedItems">
+                    <span class="game-object-type item-label">Item</span><span class="game-object-name seeded-item-name"><img height="29" width="20" src="/assets/icons/item_icon.png">{{ value }}</span>
                 </div>
-            </div>
-            <h2>Magic</h2>
-            <div v-for="value in usedMagic">
-                <h3>-{{ value }}</h3>
+                
             </div>
             <div v-for="value in usedDrives">
                 <h3>-{{ value }}</h3>
             </div>
-            <h2>Sora Abilities</h2>
-            <div v-for="value in usedSoraAbilities">
-                <h3>-{{ value }}</h3>
+        </div>
+        <div class="seeded-table">
+            <div class="seeded-inventory">
+                <div class="game-object-row seeded-magic" v-for="value in usedMagic">
+                    <span class="game-object-type magic-label">Magic</span><span class="game-object-name seeded-magic-name"><img height="24" width="27" src="/assets/icons/magic_icon.png">{{ value }}</span>
+                </div>
+                <div class="game-object-row" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '')" v-for="value in usedSoraAbilities">
+                    <span class="game-object-type" :class="value.type.toLowerCase() + '-label'">{{ value.type }}</span><span class="game-object-name" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '') + '-name'"><img height="25" width="25" src="/assets/icons/ability_icon.png">{{ value.name }}</span>
+                </div>
             </div>
         </div>
     </div>
@@ -482,19 +485,18 @@ async function generate() {
     let soraHex = 0x2544
     for (let i = 0; i < soraAbilitiesAmount; i++) {
         const ability = soraAbilities[Math.floor(Math.random() * (soraAbilities.length - 1))]
-        if (usedSoraAbilities.value.includes(ability.name)) {
+        if (usedSoraAbilities.value.includes(ability)) {
             continue
         }
-        usedSoraAbilities.value.push(ability.name)
+        usedSoraAbilities.value.push(ability)
         luaContent+=`\nWriteShort(Save + ${soraHex}, ${ability.hex})`
         soraHex += 2
     }
-
-    // Debug build
-    // luaContent+=`\nWriteShort(Save + 0x2544, 0x808A)`
-    // luaContent+=`\nWriteShort(Save + 0x2546, 0x822F)`
-    // luaContent+=`\nWriteShort(Save + 0x2548, 0x810A)`
-    //luaContent+=`\nWriteByte(Save + 0x35D0, 3)`
+    //Sort Sora Ability UI Array
+    usedSoraAbilities.value.sort((a, b) => {
+        const typeOrder = { Action: 0, Growth: 1, Support: 2 }
+        return typeOrder[a.type] - typeOrder[b.type]
+    })
 
     luaContent+=`\nend`
 
@@ -570,7 +572,6 @@ h1 {
 
 .info-grid {
     display: flex;
-    gap: 30rem;
     height: 80vh;
     width: 100%;
     font-family: 'DFPW5', sans-serif;
@@ -583,8 +584,7 @@ h1 {
     font-size: 20px;
 }
 
-.seeded-weapons {
-    background-color: #280000;
+.game-object-row {
     color: #fff;
     border-radius: 50px;
     height: 46px;
@@ -592,133 +592,144 @@ h1 {
     align-items: center;
 }
 
-.seeded-weapon-name {
-    background-color: #3f0400;
+.game-object-name {
     height: 46px;
     width: 300px;
     border-radius: 50px;
     display: flex;
     align-items: center;
+    margin-left: -13px;
+}
+
+.game-object-type {
+    height: 46px;
+    width: 130px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 30px;
+    clip-path: polygon(0% 0%, 75% 0%, 90% 50%, 75% 100%, 0% 100%);
+}
+
+.seeded-weapons {
+    background-color: #280000;
+}
+
+.seeded-weapon-name {
+    background-color: #3f0400;
     padding-left: 20px;
     gap: 10px;
-    margin-left: -13px;
 }
 
 .weapon-label {
     color: #fc8b7b;
     background-color: #571109;
-    height: 46px;
-    width: 130px;
-    border-radius: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-right: 30px;
-    clip-path: polygon(0% 0%, 75% 0%, 90% 50%, 75% 100%, 0% 100%);
 }
 
 .seeded-armor {
     background-color: #251b00;
-    color: #fff;
-    border-radius: 50px;
-    height: 46px;
-    display: flex;
-    align-items: center;
 }
 
 .seeded-armor-name {
     background-color: #3b2d00;
-    height: 46px;
-    width: 300px;
-    border-radius: 50px;
-    display: flex;
-    align-items: center;
     padding-left: 18px;
     gap: 8px;
-    margin-left: -13px;
 }
-
 
 .armor-label {
     color: #ffe853;
     background-color: #695500;
-    height: 46px;
-    width: 130px;
-    border-radius: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-right: 30px;
-    clip-path: polygon(0% 0%, 75% 0%, 90% 50%, 75% 100%, 0% 100%);
 }
 
 .seeded-accessories {
     background-color: #011023;
-    color: #fff;
-    border-radius: 50px;
-    height: 46px;
-    display: flex;
-    align-items: center;
 }
-
 
 .seeded-accessory-name {
     background-color: #011b3c;
-    height: 46px;
-    width: 300px;
-    border-radius: 50px;
-    display: flex;
-    align-items: center;
     padding-left: 18px;
     gap: 8px;
-    margin-left: -13px;
 }
 
 .accessory-label {
     color: #57bbf7;
     background-color: #002168;
-    height: 46px;
-    width: 130px;
-    border-radius: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-right: 30px;
-    clip-path: polygon(0% 0%, 75% 0%, 90% 50%, 75% 100%, 0% 100%);
 }
 
 .seeded-items {
     background-color: #00180a;
-    color: #fff;
-    border-radius: 50px;
-    height: 46px;
-    display: flex;
-    align-items: center;
 }
-
 
 .seeded-item-name {
     background-color: #002911;
-    height: 46px;
-    width: 300px;
-    border-radius: 50px;
-    display: flex;
-    align-items: center;
     padding-left: 22px;
     gap: 10px;
-    margin-left: -13px;
 }
 
 .item-label {
     color: #22d320;
     background-color: #005615;
-    height: 46px;
-    width: 130px;
-    border-radius: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-right: 30px;
-    clip-path: polygon(0% 0%, 75% 0%, 90% 50%, 75% 100%, 0% 100%);
+}
+
+.seeded-magic {
+    background-color: #2e042b;
+}
+
+.seeded-magic-name {
+    background-color: #4d0d4a;
+    padding-left: 17px;
+    gap: 10px;
+}
+
+.magic-label {
+    color: #be3df5;
+    background-color: #7814a3;
+}
+
+
+.seeded-actions {
+    background-color: #011023;
+}
+
+.seeded-actions-name {
+    background-color: #011b3c;
+    padding-left: 20px;
+    gap: 8px;
+}
+
+.action-label {
+    color: #57bbf7;
+    background-color: #002168;
+}
+
+.seeded-growth {
+    background-color: #251b00;
+}
+
+.seeded-growth-name {
+    background-color: #3b2d00;
+    padding-left: 20px;
+    gap: 8px;
+}
+
+.growth-label {
+    color: #ffe853;
+    background-color: #695500;
+}
+
+.seeded-support {
+    background-color: #00180a;
+}
+
+.seeded-support-name {
+    background-color: #002911;
+    padding-left: 20px;
+    gap: 10px;
+}
+
+.support-label {
+    color: #22d320;
+    background-color: #005615;
 }
 </style>
