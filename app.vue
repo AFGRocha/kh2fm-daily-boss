@@ -45,6 +45,9 @@
                     <div class="game-object-row" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '')" v-for="value in usedDonaldAbilities">
                         <span class="game-object-type" :class="value.type.toLowerCase() + '-label'">{{ value.type }}</span><span class="game-object-name" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '') + '-name'"><img height="25" width="25" src="/assets/icons/ability_icon.png">{{ value.name }}</span>
                     </div>
+                    <div class="game-object-row" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '')" v-for="value in usedGoofyAbilities">
+                        <span class="game-object-type" :class="value.type.toLowerCase() + '-label'">{{ value.type }}</span><span class="game-object-name" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '') + '-name'"><img height="25" width="25" src="/assets/icons/ability_icon.png">{{ value.name }}</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -66,6 +69,7 @@ let usedMagic = ref([])
 let usedDrives = ref([])
 let usedSoraAbilities = ref([])
 let usedDonaldAbilities = ref([])
+let usedGoofyAbilities = ref([])
 
 let downloadLink = ref(null)
 
@@ -411,6 +415,7 @@ async function generate() {
     const drives = await fetch ("/indexes/drive.json").then(function(response) { return response.json(); })
     const soraAbilities = await fetch ("/indexes/sora.json").then(function(response) { return response.json(); })
     const donaldAbilities = await fetch ("/indexes/donald.json").then(function(response) { return response.json(); })
+    const goofyAbilities = await fetch ("/indexes/goofy.json").then(function(response) { return response.json(); })
 
     fight.value = daily.name
 
@@ -526,6 +531,24 @@ async function generate() {
     }
     //Sort Donald Ability UI Array
     usedDonaldAbilities.value.sort((a, b) => {
+        const typeOrder = { Action: 0, Support: 1 }
+        return typeOrder[a.type] - typeOrder[b.type]
+    })
+
+    //Seed Goofy Abilities (WriteShort)
+    const goofyAbilitiesAmount = Math.floor(Math.random() * 16 + 2)
+    let goofyHex = 0x276C
+    for (let i = 0; i < goofyAbilitiesAmount; i++) {
+        const ability = goofyAbilities[Math.floor(Math.random() * (goofyAbilities.length - 1))]
+        if (usedGoofyAbilities.value.includes(ability)) {
+            continue
+        }
+        usedGoofyAbilities.value.push(ability)
+        luaContent+=`\nWriteShort(Save + ${goofyHex}, ${ability.hex})`
+        goofyHex += 2
+    }
+    //Sort Goofy Ability UI Array
+    usedGoofyAbilities.value.sort((a, b) => {
         const typeOrder = { Action: 0, Support: 1 }
         return typeOrder[a.type] - typeOrder[b.type]
     })
