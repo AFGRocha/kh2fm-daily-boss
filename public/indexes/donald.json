@@ -1,0 +1,16 @@
+[
+    { "name": "Donald Fire", "hex": "0x80A5", "type": "Action"},
+    { "name": "Donald Blizzard", "hex": "0x80A6", "type": "Action" },
+    { "name": "Donald Thunder", "hex": "0x80A7", "type": "Action" },
+    { "name": "Donald Cure", "hex": "0x80A8", "type": "Action" },
+    { "name": "Fantasia", "hex": "0x80C7", "type": "Action" },
+    { "name": "Flare Force", "hex": "0x80C8", "type": "Action" },
+    { "name": "Draw", "hex": "0x8195", "type": "Support"},
+    { "name": "Jackpot", "hex": "0x8196", "type": "Support" },
+    { "name": "Lucky Lucky", "hex": "0x8197", "type": "Support" },
+    { "name": "MP Rage", "hex": "0x819C", "type": "Support" },
+    { "name": "MP Hastera", "hex": "0x81A5", "type": "Support" },
+    { "name": "Auto Limit", "hex": "0x81A1", "type": "Support" },
+    { "name": "Hyper Healing", "hex": "0x81A3", "type": "Support" },
+    { "name": "Auto Healing", "hex": "0x81A4", "type": "Support" }
+]

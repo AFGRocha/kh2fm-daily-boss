@@ -1,50 +1,62 @@
 <template>
-    <h1>{{ message }}</h1>
-    <div class="info-grid">
-        <div>
-            <h2>{{ fight }}</h2>
+    <div class="seed-background">
+        <div class="seed-header">
+            <div class="title">{{ title }}</div>
         </div>
-        <div class="seeded-table">
-            <div class="seeded-inventory">
-                <div class="game-object-row seeded-weapons">
-                    <span class="game-object-type weapon-label">Weapon</span><span class="game-object-name seeded-weapon-name"><img height="29" width="21" src="/assets/icons/keyblade_icon.png">{{ usedKeyblade }}</span>
-                </div>
-                <div class="game-object-row seeded-armor" v-for="value in usedArmor">
-                    <span class="game-object-type armor-label">Armor</span><span class="game-object-name seeded-armor-name"><img height="26" width="27" src="/assets/icons/armor_icon.png">{{ value }}</span>
-                </div>
-                <div class="game-object-row seeded-accessories" v-for="value in usedAcessories">
-                    <span class="game-object-type accessory-label">Accessory</span><span class="game-object-name seeded-accessory-name"><img height="26" width="28" src="/assets/icons/accessory_icon.png">{{ value }}</span>
-                </div>
-                <div class="game-object-row seeded-items" v-for="value in usedItems">
-                    <span class="game-object-type item-label">Item</span><span class="game-object-name seeded-item-name"><img height="29" width="20" src="/assets/icons/item_icon.png">{{ value }}</span>
-                </div>
-                
+        <div class="info-grid">
+            <div class="seeded-boss">
+                <h2>{{ fight }}</h2>
+                <img class="boss-image" :src="'/assets/bosses/' + fight + '.webp'" />
             </div>
-            <div v-for="value in usedDrives">
-                <h3>-{{ value }}</h3>
-            </div>
-        </div>
-        <div class="seeded-table">
-            <div class="seeded-inventory">
-                <div class="game-object-row seeded-magic" v-for="value in usedMagic">
-                    <span class="game-object-type magic-label">Magic</span><span class="game-object-name seeded-magic-name"><img height="24" width="27" src="/assets/icons/magic_icon.png">{{ value }}</span>
+            <div class="seeded-table">
+                <div class="seeded-tab">Inventory and Stats</div>
+                <div class="seeded-inventory">
+                    <div class="game-object-row seeded-weapons">
+                        <span class="game-object-type weapon-label">Weapon</span><span class="game-object-name seeded-weapon-name"><img height="29" width="21" src="/assets/icons/keyblade_icon.png">{{ usedKeyblade }}</span>
+                    </div>
+                    <div class="game-object-row seeded-armor" v-for="value in usedArmor">
+                        <span class="game-object-type armor-label">Armor</span><span class="game-object-name seeded-armor-name"><img height="26" width="27" src="/assets/icons/armor_icon.png">{{ value }}</span>
+                    </div>
+                    <div class="game-object-row seeded-accessories" v-for="value in usedAcessories">
+                        <span class="game-object-type accessory-label">Accessory</span><span class="game-object-name seeded-accessory-name"><img height="26" width="28" src="/assets/icons/accessory_icon.png">{{ value }}</span>
+                    </div>
+                    <div class="game-object-row seeded-items" v-for="value in usedItems">
+                        <span class="game-object-type item-label">Item</span><span class="game-object-name seeded-item-name"><img height="29" width="20" src="/assets/icons/item_icon.png">{{ value }}</span>
+                    </div>
                 </div>
-                <div class="game-object-row" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '')" v-for="value in usedSoraAbilities">
-                    <span class="game-object-type" :class="value.type.toLowerCase() + '-label'">{{ value.type }}</span><span class="game-object-name" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '') + '-name'"><img height="25" width="25" src="/assets/icons/ability_icon.png">{{ value.name }}</span>
+                <div v-for="value in usedDrives">
+                    <h3>-{{ value }}</h3>
                 </div>
             </div>
+            <div class="seeded-table">
+                <div class="seeded-tab">Abilities</div>
+                <div class="seeded-inventory">
+                    <div class="game-object-row seeded-magic" v-for="value in usedMagic">
+                        <span class="game-object-type magic-label">Magic</span><span class="game-object-name seeded-magic-name"><img height="24" width="27" src="/assets/icons/magic_icon.png">{{ value }}</span>
+                    </div>
+                    <div class="game-object-row" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '')" v-for="value in usedSoraAbilities">
+                        <span class="game-object-type" :class="value.type.toLowerCase() + '-label'">{{ value.type }}</span><span class="game-object-name" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '') + '-name'"><img height="25" width="25" src="/assets/icons/ability_icon.png">{{ value.name }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="seeded-table">
+                <div class="seeded-tab">Donald & Goofy</div>
+                <div class="seeded-inventory">
+                    <div class="game-object-row" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '')" v-for="value in usedDonaldAbilities">
+                        <span class="game-object-type" :class="value.type.toLowerCase() + '-label'">{{ value.type }}</span><span class="game-object-name" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '') + '-name'"><img height="25" width="25" src="/assets/icons/ability_icon.png">{{ value.name }}</span>
+                    </div>
+                </div>
+            </div>
         </div>
+        <button @click="download">Download</button>
     </div>
-  
-
-  <button @click="download">Download</button>
 </template>
 
 <script setup>
 import { ref } from 'vue'
 import JSZip from 'jszip'
 
-const message = ref('KH2FM Daily Boss Alpha Test')
+const title = ref('KH2FM Daily Boss')
 let fight = ref("")
 let usedKeyblade = ref("")
 let usedItems = ref([])
@@ -53,6 +65,7 @@ let usedAcessories = ref([])
 let usedMagic = ref([])
 let usedDrives = ref([])
 let usedSoraAbilities = ref([])
+let usedDonaldAbilities = ref([])
 
 let downloadLink = ref(null)
 
@@ -100,7 +113,7 @@ const bosses = [
         battleLevel: "0x00010", // BB profile level 13
     },
     {
-        name: "Shadow Stalker",
+        name: "Shadow Stalker into Dark Thorn",
         world: "BB",
         localSet: 78,
         battleLevel: "0x00010", // BB profile level 13
@@ -124,7 +137,7 @@ const bosses = [
         battleLevel: "0x00010", // HE profile level 16
     },
     {
-        name: "Hades - final encounter, opening stage",
+        name: "Hades",
         world: "HE",
         localSet: 201,
         battleLevel: "0x00020", // HE profile level 39
@@ -184,7 +197,7 @@ const bosses = [
         battleLevel: "0x00010", // CA profile level 20
     },
     {
-        name: "Grim Reaper II - Harbor",
+        name: "Grim Reaper II",
         world: "CA",
         localSet: 54,
         battleLevel: "0x00020", // CA profile level 37
@@ -244,7 +257,7 @@ const bosses = [
         battleLevel: "0x00010", // EH profile level 50
     },
     {
-        name: "Xemnas (The Entire Final Boss)",
+        name: "Final Xemnas",
         world: "EH",
         localSet: 75,
         battleLevel: "0x00010", // EH profile level 50
@@ -280,7 +293,7 @@ const bosses = [
         battleLevel: "0x00010", // HB profile level 8
     },
     {
-        name: "Lingering Will",
+        name: "Lingering Will", 
         world: "DC",
         localSet: 68,
         battleLevel: "0x00008", // DC profile level 99
@@ -367,7 +380,6 @@ const bosses = [
 
 
 onMounted(() => {
-  console.log(`the component is now mounted.`)
   generate();
 })
 
@@ -398,6 +410,7 @@ async function generate() {
     const magic = await fetch ("/indexes/magic.json").then(function(response) { return response.json(); })
     const drives = await fetch ("/indexes/drive.json").then(function(response) { return response.json(); })
     const soraAbilities = await fetch ("/indexes/sora.json").then(function(response) { return response.json(); })
+    const donaldAbilities = await fetch ("/indexes/donald.json").then(function(response) { return response.json(); })
 
     fight.value = daily.name
 
@@ -498,6 +511,25 @@ async function generate() {
         return typeOrder[a.type] - typeOrder[b.type]
     })
 
+
+    //Seed Donald Abilities (WriteShort)
+    const donaldAbilitiesAmount = Math.floor(Math.random() * 10 + 4)
+    let donaldHex = 0x2658
+    for (let i = 0; i < donaldAbilitiesAmount; i++) {
+        const ability = donaldAbilities[Math.floor(Math.random() * (donaldAbilities.length - 1))]
+        if (usedDonaldAbilities.value.includes(ability)) {
+            continue
+        }
+        usedDonaldAbilities.value.push(ability)
+        luaContent+=`\nWriteShort(Save + ${donaldHex}, ${ability.hex})`
+        donaldHex += 2
+    }
+    //Sort Donald Ability UI Array
+    usedDonaldAbilities.value.sort((a, b) => {
+        const typeOrder = { Action: 0, Support: 1 }
+        return typeOrder[a.type] - typeOrder[b.type]
+    })
+
     luaContent+=`\nend`
 
     //Zipping Mod
@@ -543,11 +575,6 @@ function download() {
 </script>
 
 <style>
-button, a {
-  display: block;
-  margin-bottom: 1em;
-}
-
 @font-face {
     font-family: 'DFPW5';
     src: url('fonts/DFPW5_EUR.ttf') format('truetype');
@@ -562,27 +589,93 @@ button, a {
     font-style: normal;
 }
 
+body {
+    display: block;
+    margin: 0;
+    padding: 0;
+}
 
-h1 {
+.seed-background {
+    background-color: #1d1d1d;
+}
+
+.seed-header {
+    background-image: url('/assets/header_background.png');
+    height: 162px;
+    padding-top: 20px;
+    padding-left: 100px;
+}
+
+.title {
     font-family: 'KH2MENU', sans-serif;
     font-size: 30px;
     color: #fff;
+    background: #000680;
+    border-radius: 50px;
+    padding: 15px 15px 20px 30px;
+    width: 30%;
     text-shadow: 2px 2px 4px #000000;
+    box-shadow: inset 0.2em 0.2em 0.2em 0 rgba(0, 14, 255, 1), inset -0.2em -0.2em 0.2em 0 rgba(0, 4, 95, 1);
+}
+
+.boss-image {
+    max-height: 350px;
+    max-width: 350px;
+    margin: 20px;
+}
+
+.seeded-boss {
+    width: 25%;
+    height: 70%;
+    margin: 80px 20px;
+    color: #fff;
+    border-radius: 20px;
+    background-color: #4e4e4e23;
+    box-shadow: inset 0.2em 0.2em 0.2em 0 rgba(255,255,255,0.5), inset -0.2em -0.2em 0.2em 0 rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .info-grid {
     display: flex;
-    height: 80vh;
+    height: 70vh;
     width: 100%;
     font-family: 'DFPW5', sans-serif;
     text-shadow: 2px 2px 4px #000000;
 }
 
+.seeded-tab {
+    color: #fff;
+    margin-top: -60px;
+    margin-bottom: 20px;
+    height: 35px;
+    background: #550601;
+    padding-left: 20px;
+    padding-top: 5px;
+    border-radius: 20px 0px 20px 0px;
+    box-shadow: inset 0.2em 0.2em 0.2em 0 rgba(152,85,76,1), inset -0.2em -0.2em 0.2em 0 rgba(0,0,0,0.5);
+}
+
 .seeded-table {
-    overflow-y: scroll;
     background-color: #1a1a1a;
     font-size: 20px;
+    border-radius: 20px;
+    background-color: #4e4e4e23;
+    box-shadow: inset 0.2em 0.2em 0.2em 0 rgba(255,255,255,0.5), inset -0.2em -0.2em 0.2em 0 rgba(0,0,0,0.5);
+    padding: 10px;
+    max-height: 95%;
+    max-width: 22%; 
+    display: flex;
+    flex-direction: column;
 }
+
+.seeded-inventory {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}   
 
 .game-object-row {
     color: #fff;
@@ -731,5 +824,28 @@ h1 {
 .support-label {
     color: #22d320;
     background-color: #005615;
+}
+
+
+/* The scrollbar itself */
+::-webkit-scrollbar {
+  width: 15px;
+  height: 10px;
+}
+
+/* The background track */
+::-webkit-scrollbar-track {
+  background: #171717;
+}
+
+/* The draggable thumb */
+::-webkit-scrollbar-thumb {
+  background: #7b7b7b;
+  box-shadow: inset 0.2em 0.2em 0.2em 0 rgba(255,255,255,0.5), inset -0.2em -0.2em 0.2em 0 rgba(0,0,0,0.5);
+}
+
+/* Hover effect */
+::-webkit-scrollbar-thumb:hover {
+  background: none;
 }
 </style>
