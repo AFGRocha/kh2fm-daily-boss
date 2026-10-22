@@ -23,6 +23,24 @@
                     <div class="game-object-row seeded-items" v-for="value in usedItems">
                         <span class="game-object-type item-label">Item</span><span class="game-object-name seeded-item-name"><img height="29" width="20" src="/assets/icons/item_icon.png">{{ value }}</span>
                     </div>
+                    <div class="game-object-row seeded-stock" v-for="value in usedStock">
+                        <span class="game-object-type stock-label">Stock</span><span class="game-object-name seeded-stock-name"><img height="22" width="27" src="/assets/icons/stock_icon.png">{{ value }}</span>
+                    </div>
+                    <div class="game-object-row seeded-stats">
+                        <span class="game-object-type stats-label">Stats</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/hp_icon.png">{{ hpRewards }}</span>
+                    </div>
+                    <div class="game-object-row seeded-stats">
+                        <span class="game-object-type stats-label">Stats</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/mp_icon.png">{{ mpRewards }}</span>
+                    </div>
+                    <div class="game-object-row seeded-stats">
+                        <span class="game-object-type stats-label">Stats</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/drive_icon.png">{{ driveRewards }}</span>
+                    </div>
+                    <div class="game-object-row seeded-stats">
+                        <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/arsup_icon.png">{{ armorSlotRewards }}</span>
+                    </div>
+                    <div class="game-object-row seeded-stats">
+                        <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/acsup_icon.png">{{ accessorySlotRewards }}</span>
+                    </div>
                 </div>
                 <div v-for="value in usedDrives">
                     <h3>-{{ value }}</h3>
@@ -63,6 +81,7 @@ const title = ref('KH2FM Daily Boss')
 let fight = ref("")
 let usedKeyblade = ref("")
 let usedItems = ref([])
+let usedStock = ref([])
 let usedArmor = ref([])
 let usedAcessories = ref([])
 let usedMagic = ref([])
@@ -70,6 +89,11 @@ let usedDrives = ref([])
 let usedSoraAbilities = ref([])
 let usedDonaldAbilities = ref([])
 let usedGoofyAbilities = ref([])
+let hpRewards = ref("")
+let mpRewards = ref("")
+let driveRewards = ref("")
+let armorSlotRewards = ref("")
+let accessorySlotRewards = ref("")
 
 let downloadLink = ref(null)
 
@@ -441,13 +465,21 @@ async function generate() {
     //Seed Consumable items (WriteByte)
     //TODO: fix duplicates not being given
     const itemAmount = Math.floor(Math.random() * 10 + 1)
+    const itemController = []
     for (let i = 0; i < itemAmount; i++) {
         const item = consumables[Math.floor(Math.random() * (consumables.length - 1))]
-        if(usedItems.value.includes(item.name)) {
+        const amount = Math.floor(Math.random() * 7 + 1)
+        if(itemController.includes(item.name)) {
             continue
         }
-        usedItems.value.push(item.name)
-        luaContent+=`\nWriteByte(Save + ${item.hex}, 1)`
+        itemController.push(item.name)
+        if(item.type === "equipable") {
+            usedItems.value.push(`${item.name} x${amount}`)
+        }
+        else {
+            usedStock.value.push(`${item.name} x${amount}`)
+        }
+        luaContent+=`\nWriteByte(Save + ${item.hex}, ${amount})`
     }
 
     //Seed Armor (WriteByte)
@@ -488,15 +520,6 @@ async function generate() {
         usedMagic.value.push(item.name + ' x' + magicTier)
         luaContent+=`\nWriteByte(Save + ${item.hex}, ${magicTier})`
     }
-
-    //Seed Drive (WriteByte) they seem to work differently
-    //TODO: give sora drive slots
-    // const driveAmount = Math.floor(Math.random() * (drives.length + 1))
-    // for (let i = 0; i < driveAmount; i++) {
-    //     const item = drives[Math.floor(Math.random() * (drives.length - 1))]
-    //     usedDrives.value.push(item.name)
-    //     luaContent+=`\nWriteByte(Save + ${item.hex}, 1)`
-    // }
 
     //Seed Sora Abilities (WriteShort)
     const soraAbilitiesAmount = Math.floor(Math.random() * 75 + 5)
@@ -552,6 +575,32 @@ async function generate() {
         const typeOrder = { Action: 0, Support: 1 }
         return typeOrder[a.type] - typeOrder[b.type]
     })
+
+
+    //Seed max hp
+    const seededHpRewards = Math.floor(Math.random() * 20 + 1)
+    hpRewards.value = `HP increase x${seededHpRewards}`
+    luaContent+=`\nsoraMaxHp(${seededHpRewards})`
+
+    //Seed max mp
+    const seededMpRewards = Math.floor(Math.random() * 4 + 1)
+    mpRewards.value = `MP increase x${seededMpRewards}`
+    luaContent+=`\nsoraMaxMp(${seededMpRewards})`
+
+    //Seed max drive
+    const seededDriveRewards = Math.floor(Math.random() * 6 + 1)
+    driveRewards.value = `Drive increase x${seededDriveRewards}`
+    luaContent+=`\nsoraMaxDrive(${seededDriveRewards})`
+
+    //Seed armor slots
+    const seededArmorSlotRewards = Math.floor(Math.random() * 3 + 1)
+    armorSlotRewards.value = `Armor Slots +${seededArmorSlotRewards}`
+    luaContent+=`\nsoraMaxArmorSlots(${seededArmorSlotRewards})`
+
+    //Seed accessory slots (4 upgrades)
+    const seededAccessorySlotRewards = Math.floor(Math.random() * 4 + 1)
+    accessorySlotRewards.value = `Accessory Slots +${seededAccessorySlotRewards}`
+    luaContent+=`\nsoraMaxAccesorySlots(${seededAccessorySlotRewards})`
 
     luaContent+=`\nend`
 
@@ -788,6 +837,20 @@ body {
     background-color: #005615;
 }
 
+.seeded-stock {
+    background-color: rgb(48, 22, 0);
+}
+
+.seeded-stock-name {
+    background-color: #6b3605;
+    padding-left: 15px;
+    gap: 10px;
+}
+
+.stock-label {
+    color: #ff910b;
+    background-color: #a75c18;
+}
 .seeded-magic {
     background-color: #2e042b;
 }
@@ -847,6 +910,22 @@ body {
 .support-label {
     color: #22d320;
     background-color: #005615;
+}
+
+
+.seeded-stats {
+    background-color: #011023;
+}
+
+.seeded-stats-name {
+    background-color: #011b3c;
+    padding-left: 10px;
+    gap: 8px;
+}
+
+.stats-label {
+    color: #57bbf7;
+    background-color: #002168;
 }
 
 

@@ -6,12 +6,18 @@ local gameVersion
 local Now
 local Save
 local Slot
+local maxHp
+local maxMp
+local maxDrive
+local maxArmorSlots
+local maxAccessorySlots
 
 function _OnInit()
 	gameVersion = 0
 	Now = nil
 	Save = nil
 	Slot = nil
+
 	print("Station of Calling new-game setup initialized.")
 end
 
@@ -63,9 +69,73 @@ function _OnFrame()
 		WriteByte(Save + 0x49F0, ReadByte(Save + 0x49F0) | 0x03)
 		-- Level
 		WriteInt(Save + 0x3724, {{level}})
+
+		mulanAndTronFix()
 		-- Abilities
 		seededAbilities()
 	end
+end
+
+function soraMaxHp(hpRewards)
+	if maxHp == nil then
+		local hpPerReward = 5
+
+		if ReadByte(Save + 0x2498) == 3 then
+			hpPerReward = 2 -- Critical
+		end
+
+		maxHp = ReadByte(Save + 0x24F5) + hpPerReward * hpRewards
+		WriteByte(Save + 0x24F5, maxHp)
+		WriteByte(Save + 0x24F4, maxHp)
+	end
+end
+
+function soraMaxMp(mpRewards)
+	if maxMp == nil then
+		local mpPerReward = 10
+
+		if ReadByte(Save + 0x2498) == 3 then
+			hpPerReward = 5 -- Critical
+		end
+		maxMp = ReadByte(Save + 0x24F7) + mpPerReward * mpRewards
+		WriteByte(Save + 0x24F7, maxMp)
+		WriteByte(Save + 0x24F6, maxMp)
+	end
+end
+
+function soraMaxDrive(driveRewards)
+	if maxDrive == nil then
+		maxDrive = ReadByte(Save + 0x352A) + driveRewards
+		WriteByte(Save + 0x352A, maxDrive)
+		WriteByte(Save + 0x3529, maxDrive)
+	end	
+end
+
+function soraMaxArmorSlots(armorSlotRewards)
+	if maxArmorSlots == nil then
+		maxArmorSlots = ReadByte(Save + 0x2500) + armorSlotRewards
+		WriteByte(Save + 0x2500, maxArmorSlots)
+	end
+end
+
+function soraMaxAccesorySlots(accessorySlotRewards)
+	if maxAccessorySlots == nil then
+		maxAccessorySlots = ReadByte(Save + 0x2501) + accessorySlotRewards
+		WriteByte(Save + 0x2501, maxAccessorySlots)
+	end
+end
+
+
+-- Not working
+function mulanAndTronFix()
+	-- Mulan
+	WriteShort(Save + 0x2AA8, 0x00CF)
+	WriteShort(Save + 0x2AA8 + 2, 0x01B2)
+	WriteShort(Save + 0x2AA8 + 4, 0x01B3)
+	-- Tron
+	WriteShort(Save + 0x3120, 0x00D3)
+	WriteShort(Save + 0x3120 + 2, 0x01BC)
+	WriteShort(Save + 0x3120 + 4, 0x00D7)
 end
 
 
