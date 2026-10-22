@@ -462,6 +462,16 @@ async function generate() {
 
     luaContent+=`\nWriteByte(Save + ${dailyKeyblade.hex}, 1)`
 
+    //Seed armor slots
+    const seededArmorSlotRewards = Math.floor(Math.random() * 3 + 1)
+    armorSlotRewards.value = `Armor Slots +${seededArmorSlotRewards}`
+    luaContent+=`\nsoraMaxArmorSlots(${seededArmorSlotRewards})`
+
+    //Seed accessory slots 
+    const seededAccessorySlotRewards = Math.floor(Math.random() * 4 + 1)
+    accessorySlotRewards.value = `Accessory Slots +${seededAccessorySlotRewards}`
+    luaContent+=`\nsoraMaxAccesorySlots(${seededAccessorySlotRewards})`
+
     //Seed Consumable items (WriteByte)
     //TODO: fix duplicates not being given
     const itemAmount = Math.floor(Math.random() * 10 + 1)
@@ -484,7 +494,7 @@ async function generate() {
 
     //Seed Armor (WriteByte)
     //TODO: give sora armor slots
-    const armorAmount = 1 // Math.floor(Math.random() * 10 + 1)
+    const armorAmount = Math.floor(Math.random() * seededArmorSlotRewards + 1)
     for (let i = 0; i < armorAmount; i++) {
         const item = armor[Math.floor(Math.random() * (armor.length - 1))]
         if(usedArmor.value.includes(item.name)) {
@@ -496,7 +506,7 @@ async function generate() {
 
     //Seed Acessories (WriteByte)
     //TODO: give sora acessory slots
-    const acessoryAmount = 1 // Math.floor(Math.random() * 10 + 1)
+    const acessoryAmount = Math.floor(Math.random() * seededAccessorySlotRewards)
     for (let i = 0; i < acessoryAmount; i++) {
         const item = acessories[Math.floor(Math.random() * (acessories.length - 1))]
         if(usedAcessories.value.includes(item.name)) {
@@ -591,16 +601,6 @@ async function generate() {
     const seededDriveRewards = Math.floor(Math.random() * 6 + 1)
     driveRewards.value = `Drive increase x${seededDriveRewards}`
     luaContent+=`\nsoraMaxDrive(${seededDriveRewards})`
-
-    //Seed armor slots
-    const seededArmorSlotRewards = Math.floor(Math.random() * 3 + 1)
-    armorSlotRewards.value = `Armor Slots +${seededArmorSlotRewards}`
-    luaContent+=`\nsoraMaxArmorSlots(${seededArmorSlotRewards})`
-
-    //Seed accessory slots (4 upgrades)
-    const seededAccessorySlotRewards = Math.floor(Math.random() * 4 + 1)
-    accessorySlotRewards.value = `Accessory Slots +${seededAccessorySlotRewards}`
-    luaContent+=`\nsoraMaxAccesorySlots(${seededAccessorySlotRewards})`
 
     luaContent+=`\nend`
 
