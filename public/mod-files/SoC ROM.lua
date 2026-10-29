@@ -11,6 +11,7 @@ local maxMp
 local maxDrive
 local maxArmorSlots
 local maxAccessorySlots
+local EXPMultiplier = {{expMultiplier}}
 
 function _OnInit()
 	gameVersion = 0
@@ -29,15 +30,23 @@ local function getVersion()
 		Slot = 0x1C6C750
 	elseif GAME_ID == 0x431219CC and ENGINE_TYPE == "BACKEND" then
 		if ReadString(0x9A9330, 4) == "KH2J" then
+			print('Epic Version')
 			gameVersion = 2
 			Now = 0x0716DF8
 			Save = 0x09A9330
 			Slot = 0x2A23018
 		elseif ReadString(0x9A98B0, 4) == "KH2J" then
+			print('Steam Global Version')
 			gameVersion = 3
 			Now = 0x0717008
 			Save = 0x09A98B0
 			Slot = 0x2A23598
+		elseif ReadString(0x9A98B0,4) == 'KH2J' then
+			gameVersion = 4
+			print('Steam JP Version')
+			Now = 0x0717008
+			Sve = 0x2A0C540
+			Save = 0x09A98B0
 		else
 			gameVersion = -1
 			print("Unsupported PC game version")
@@ -55,6 +64,31 @@ function _OnFrame()
 	elseif gameVersion < 0 then
 		return
 	end
+
+	if gameVersion == 2 then
+		WriteByte(0x2A2321B, EXPMultiplier)
+		WriteByte(0x40FF2D, 0x74)
+		WriteShort(0x40FEF2, 0x9090)
+		WriteShort(0x40FEFF, 0x9090)
+		WriteByte(0x4009B1, EXPMultiplier)
+	end
+	
+	if gameVersion == 3 then
+		WriteByte(0x2A2379B, EXPMultiplier)
+		WriteByte(0x410C4D, 0x74)
+		WriteShort(0x410C12, 0x9090)
+		WriteShort(0x410C1F, 0x9090)
+		WriteByte(0x4016D1, EXPMultiplier)
+	end
+
+	if gameVersion == 4 then
+		WriteByte(0x2A2379B, EXPMultiplier)
+		WriteByte(0x4109CD, 0x74)
+		WriteShort(0x410992, 0x9090)
+		WriteShort(0x41099F, 0x9090)
+		WriteByte(0x401451, EXPMultiplier)
+	end
+
 
 	if ReadShort(Now) == 0x2002
 		and ReadShort(Now + 4) == 1

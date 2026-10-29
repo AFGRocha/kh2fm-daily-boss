@@ -17,6 +17,11 @@ assets:
     method: copy
     source:
     - name: 00battle.bin/Btlv.bin
+  - name: lvup
+    type: list
+    method: copy
+    source:
+    - name: 00battle.bin/Lvup.bin
 - name: 00progress.bin
   method: binarc
   source:

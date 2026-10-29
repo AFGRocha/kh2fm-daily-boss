@@ -414,10 +414,8 @@ onMounted(() => {
 
 async function generate() {
     const files = [
-        '00battle.bin/BonsList.yml',
         '00battle.bin/Btlv.bin',
-        '00battle.bin/EmpList.yml',
-        '00battle.bin/PlrpList.yml',
+        '00battle.bin/Lvup.bin',
         '00progress.bin/tt.bin',
         '00progress.bin/wlds.bin',
         '00progress.bin/zz.bin',
@@ -450,11 +448,14 @@ async function generate() {
     let luaContent = await luaResponse.text()
     luaContent = luaContent.replace('{{level}}', daily.battleLevel);
 
+    let expMultiplier = Math.floor(Math.random() * 5) + 1
+    window.alert("exp mult " + expMultiplier)
+    luaContent = luaContent.replace('{{expMultiplier}}', expMultiplier);
+
     const openkhResponse = await fetch(openkhScriptFile)
     let openkhContent = await openkhResponse.text()
     openkhContent = openkhContent.replace('{{world}}', daily.world);
     openkhContent = openkhContent.replace('{{local}}', daily.localSet);
-
 
     // Seed Keyblade (WriteByte)
     const dailyKeyblade = keyblades[Math.floor(Math.random() * (keyblades.length - 1))]
@@ -468,7 +469,7 @@ async function generate() {
     luaContent+=`\nsoraMaxArmorSlots(${seededArmorSlotRewards})`
 
     //Seed accessory slots 
-    const seededAccessorySlotRewards = Math.floor(Math.random() * 4 + 1)
+    const seededAccessorySlotRewards = Math.floor(Math.random() * 3 + 1)
     accessorySlotRewards.value = `Accessory Slots +${seededAccessorySlotRewards}`
     luaContent+=`\nsoraMaxAccesorySlots(${seededAccessorySlotRewards})`
 
