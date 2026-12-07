@@ -11,6 +11,7 @@ local maxMp
 local maxDrive
 local maxArmorSlots
 local maxAccessorySlots
+local autoLimitDisabled = false
 local EXPMultiplier = {{expMultiplier}}
 
 function _OnInit()
@@ -105,6 +106,7 @@ function _OnFrame()
 		WriteInt(Save + 0x3724, {{level}})
 
 		mulanAndTronFix()
+		disableAutoLimit()
 		-- Abilities
 		seededAbilities()
 	end
@@ -175,6 +177,24 @@ function mulanAndTronFix()
 	WriteShort(Save + 0x3120, 0x80D3)
 	WriteShort(Save + 0x3122, 0x81BC)
 	WriteShort(Save + 0x3124, 0x80D7)
+end
+
+function disableAutoLimit()
+	if autoLimitDisabled then
+		return
+	end
+
+	for characterIndex = 4, 11 do
+		local abilities = 0x24F0 + characterIndex * 0x114 + 0x54
+		for slot = 0, 0x4F do
+			local address = Save + abilities + slot * 2
+			if (ReadShort(address) & 0x7FFF) == 0x01A1 then
+				WriteShort(address, 0)
+			end
+		end
+	end
+
+	autoLimitDisabled = true
 end
 
 
