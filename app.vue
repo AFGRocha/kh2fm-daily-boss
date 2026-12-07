@@ -14,6 +14,9 @@
                     <div class="game-object-row seeded-weapons">
                         <span class="game-object-type weapon-label">Weapon</span><span class="game-object-name seeded-weapon-name"><img height="29" width="21" src="/assets/icons/keyblade_icon.png">{{ usedKeyblade }}</span>
                     </div>
+                    <div class="game-object-row seeded-weapons" v-for="value in driveWeapons">
+                        <span class="game-object-type weapon-label">Weapon</span><span class="game-object-name seeded-weapon-name-drive"><img height="29" width="21" src="/assets/icons/keyblade_icon.png">{{ value }}</span>
+                    </div>
                     <div class="game-object-row seeded-armor" v-for="value in usedArmor">
                         <span class="game-object-type armor-label">Armor</span><span class="game-object-name seeded-armor-name"><img height="26" width="27" src="/assets/icons/armor_icon.png">{{ value }}</span>
                     </div>
@@ -27,7 +30,10 @@
                         <span class="game-object-type stock-label">Stock</span><span class="game-object-name seeded-stock-name"><img height="22" width="27" src="/assets/icons/stock_icon.png">{{ value }}</span>
                     </div>
                     <div class="game-object-row seeded-magic" v-for="value in usedSummons">
-                        <span class="game-object-type magic-label">Summon</span><span class="game-object-name seeded-magic-name"><img height="24" width="27" src="/assets/icons/magic_icon.png">{{ value }}</span>
+                        <span class="game-object-type magic-label">Summon</span><span class="game-object-name seeded-magic-name"><img height="24" width="27" :src="'/assets/icons/' + value + '.png'">{{ value }}</span>
+                    </div>
+                    <div class="game-object-row seeded-drive" v-for="value in usedDrives">
+                        <span class="game-object-type drive-label">Drive</span><span class="game-object-name seeded-drive-name"><img height="24" width="27" :src="'/assets/icons/' + value + '.png'">{{ value }}</span>
                     </div>
                     <div class="game-object-row seeded-stats">
                         <span class="game-object-type stats-label">Stats</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/hp_icon.png">{{ hpRewards }}</span>
@@ -43,6 +49,12 @@
                     </div>
                     <div class="game-object-row seeded-stats">
                         <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/acsup_icon.png">{{ accessorySlotRewards }}</span>
+                    </div>
+                    <div class="game-object-row seeded-stats">
+                        <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/itemup_icon.png">{{ itemSlotRewards }}</span>
+                    </div>
+                    <div class="game-object-row seeded-stats">
+                        <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="24" width="48" src="/assets/icons/charm.png">Exp multiplier x{{ expMultiplier }}</span>
                     </div>
                 </div>
             </div>
@@ -93,8 +105,11 @@ let usedGoofyAbilities = ref([])
 let hpRewards = ref("")
 let mpRewards = ref("")
 let driveRewards = ref("")
+let driveWeapons = ref([])
 let armorSlotRewards = ref("")
 let accessorySlotRewards = ref("")
+let itemSlotRewards = ref("")
+let expMultiplier = ref(0)
 
 let downloadLink = ref(null)
 
@@ -450,9 +465,8 @@ async function generate() {
     let luaContent = await luaResponse.text()
     luaContent = luaContent.replace('{{level}}', daily.battleLevel);
 
-    let expMultiplier = Math.floor(Math.random() * 5) + 1
-    window.alert("exp mult " + expMultiplier)
-    luaContent = luaContent.replace('{{expMultiplier}}', expMultiplier);
+    expMultiplier.value = Math.floor(Math.random() * 5) + 1
+    luaContent = luaContent.replace('{{expMultiplier}}', expMultiplier.value);
 
     const openkhResponse = await fetch(openkhScriptFile)
     let openkhContent = await openkhResponse.text()
@@ -475,8 +489,11 @@ async function generate() {
     accessorySlotRewards.value = `Accessory Slots +${seededAccessorySlotRewards}`
     luaContent+=`\nsoraMaxAccesorySlots(${seededAccessorySlotRewards})`
 
+    const seededItemSlotRewards = Math.floor(Math.random() * 7 + 1)
+    itemSlotRewards.value = `Item Slots +${seededItemSlotRewards}`
+    luaContent+=`\nsoraMaxItemSlots(${seededItemSlotRewards})`
+
     //Seed Consumable items (WriteByte)
-    //TODO: fix duplicates not being given
     const itemAmount = Math.floor(Math.random() * 10 + 1)
     const itemController = []
     for (let i = 0; i < itemAmount; i++) {
@@ -543,6 +560,34 @@ async function generate() {
 
         usedSummons.value.push(item.name)
         luaContent+=`\nWriteShort(Save + ${item.hex}, ReadShort(Save + ${item.hex}) | ${item.bitMask})`
+    }
+
+    const driveAmount = Math.floor(Math.random() * (drives.length + 1))
+    for (let i = 0; i < driveAmount; i++) {
+        const item = drives[Math.floor(Math.random() * drives.length)]
+        if(usedDrives.value.includes(item.name)) {
+            continue
+        }
+
+        usedDrives.value.push(item.name)
+        luaContent+=`\nWriteShort(Save + ${item.hex}, ReadShort(Save + ${item.hex}) | ${item.bitMask})`
+        if (item.weaponOffset) {
+            const formKeyblade = keyblades[Math.floor(Math.random() * keyblades.length)]
+            luaContent+=`\nWriteByte(Save + ${formKeyblade.hex}, 1)`
+            luaContent+=`\nWriteShort(Save + ${item.weaponOffset}, ${formKeyblade.id})`
+
+            switch (item.name) {
+                case "Valor Form":
+                    driveWeapons.value.push(formKeyblade.name + " (Valor Form Keyblade)")
+                    break
+                case "Master Form":
+                    driveWeapons.value.push(formKeyblade.name + " (Master Form Keyblade)")
+                    break
+                case "Final Form":
+                    driveWeapons.value.push(formKeyblade.name + " (Final Form Keyblade)")
+                    break
+            }
+        }
     }
 
     //Seed Sora Abilities (WriteShort)
@@ -801,6 +846,13 @@ body {
     gap: 10px;
 }
 
+.seeded-weapon-name-drive {
+    background-color: #3f0400;
+    padding-left: 20px;
+    gap: 10px;
+    font-size: 14px;
+}
+
 .weapon-label {
     color: #fc8b7b;
     background-color: #571109;
@@ -880,6 +932,20 @@ body {
     background-color: #7814a3;
 }
 
+.seeded-drive {
+    background-color: #00191d;
+}
+
+.seeded-drive-name {
+    background-color: #00292d;
+    padding-left: 17px;
+    gap: 10px;
+}
+
+.drive-label {
+    color: #048696;
+    background-color: #00292d;
+}
 
 .seeded-actions {
     background-color: #011023;

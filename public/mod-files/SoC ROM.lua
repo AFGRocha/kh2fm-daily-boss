@@ -159,6 +159,13 @@ function soraMaxAccesorySlots(accessorySlotRewards)
 	end
 end
 
+function soraMaxItemSlots(itemSlotRewards)
+	if maxItemSlots == nil then
+		maxItemSlots = ReadByte(Save + 0x2502) + itemSlotRewards
+		WriteByte(Save + 0x2502, maxItemSlots)
+	end
+end
+
 
 -- Not working
 function mulanAndTronFix()

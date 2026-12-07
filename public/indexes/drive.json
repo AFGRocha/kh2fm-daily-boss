@@ -1,7 +1,7 @@
 [
-    { "name": "Valor Form", "hex": "0x36C0" },
-    { "name": "Wisdom Form", "hex": "0x36C0" },
-    { "name": "Limit Form", "hex": "0x36CA" },
-    { "name": "Master Form", "hex": "0x36C0" },
-    { "name": "Final Form", "hex": "0x36C0" }
+    { "name": "Valor Form", "hex": "0x36C0", "bitMask": "0x0002", "weaponOffset": "0x32F4" },
+    { "name": "Wisdom Form", "hex": "0x36C0", "bitMask": "0x0004" },
+    { "name": "Limit Form", "hex": "0x36CA", "bitMask": "0x0008" },
+    { "name": "Master Form", "hex": "0x36C0", "bitMask": "0x0040", "weaponOffset": "0x339C" },
+    { "name": "Final Form", "hex": "0x36C0", "bitMask": "0x0010", "weaponOffset": "0x33D4" }
 ]
