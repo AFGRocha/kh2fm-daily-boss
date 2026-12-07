@@ -66,17 +66,6 @@ local inventory = {
         { name = "Majestic Mushroom+", id = 0x022D, category = "Shield", characters = { "Goofy" }, saveOffset = 0x36A6, writeFunction = "WriteByte" },
         { name = "Ultimate Mushroom", id = 0x022E, category = "Shield", characters = { "Goofy" }, saveOffset = 0x36A7, writeFunction = "WriteByte" },
         { name = "Detection Shield", id = 0x0032, category = "Shield", characters = { "Goofy" }, saveOffset = 0x35AA, writeFunction = "WriteByte" }
-    },
-    flags = {
-        { name = "Baseball Charm (Summon Chicken Little)", id = 0x017F, category = "Summon", saveOffset = 0x36C0, bitMask = 0x0008, writeFunction = "WriteByte" },
-        { name = "Lamp Charm (Summon Genie)", id = 0x009F, category = "Summon", saveOffset = 0x36C4, bitMask = 0x0010, writeFunction = "WriteByte" },
-        { name = "Ukulele Charm (Summon Stitch)", id = 0x0019, category = "Summon", saveOffset = 0x36C0, bitMask = 0x0001, writeFunction = "WriteByte" },
-        { name = "Feather Charm (Summon Peter Pan)", id = 0x00A0, category = "Summon", saveOffset = 0x36C4, bitMask = 0x0020, writeFunction = "WriteByte" },
-        { name = "Valor Form", id = 0x001A, category = "Form", saveOffset = 0x36C0, bitMask = 0x0002, writeFunction = "WriteByte" },
-        { name = "Wisdom Form", id = 0x001B, category = "Form", saveOffset = 0x36C0, bitMask = 0x0004, writeFunction = "WriteByte" },
-        { name = "Limit Form", id = 0x0233, category = "Form", saveOffset = 0x36CA, bitMask = 0x0008, writeFunction = "WriteByte" },
-        { name = "Master Form", id = 0x001F, category = "Form", saveOffset = 0x36C0, bitMask = 0x0040, writeFunction = "WriteByte" },
-        { name = "Final Form", id = 0x001D, category = "Form", saveOffset = 0x36C0, bitMask = 0x0010, writeFunction = "WriteByte" },
     }
 }
 

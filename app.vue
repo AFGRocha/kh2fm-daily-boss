@@ -429,6 +429,8 @@ onMounted(() => {
 
 
 async function generate() {
+    const random = createSeed(12)
+
     const files = [
         '00battle.bin/Btlv.bin',
         '00battle.bin/Lvup.bin',
@@ -444,7 +446,7 @@ async function generate() {
         'mod.yml',
         'SoC ROM.lua'
     ]
-    const daily = bosses[Math.floor(Math.random() * (bosses.length - 1))]
+    const daily = bosses[Math.floor(random() * (bosses.length - 1))]
     const keyblades = await fetch ("/indexes/keyblade.json").then(function(response) { return response.json(); })
     const consumables = await fetch ("/indexes/consumables.json").then(function(response) { return response.json(); })
     const armor = await fetch ("/indexes/armor.json").then(function(response) { return response.json(); })
@@ -460,12 +462,14 @@ async function generate() {
 
     const luaFile = '/mod-files/' + encodeURIComponent('SoC ROM.lua')
     const openkhScriptFile = '/mod-files/ard/tt33/' + encodeURIComponent('btl.script')
+    
+    
 
     const luaResponse = await fetch(luaFile)
     let luaContent = await luaResponse.text()
     luaContent = luaContent.replace('{{level}}', daily.battleLevel);
 
-    expMultiplier.value = Math.floor(Math.random() * 5) + 1
+    expMultiplier.value = Math.floor(random() * 5) + 1
     luaContent = luaContent.replace('{{expMultiplier}}', expMultiplier.value);
 
     const openkhResponse = await fetch(openkhScriptFile)
@@ -474,31 +478,31 @@ async function generate() {
     openkhContent = openkhContent.replace('{{local}}', daily.localSet);
 
     // Seed Keyblade (WriteByte)
-    const dailyKeyblade = keyblades[Math.floor(Math.random() * (keyblades.length - 1))]
+    const dailyKeyblade = keyblades[Math.floor(random() * (keyblades.length - 1))]
     usedKeyblade.value = dailyKeyblade.name
 
     luaContent+=`\nWriteByte(Save + ${dailyKeyblade.hex}, 1)`
 
     //Seed armor slots
-    const seededArmorSlotRewards = Math.floor(Math.random() * 3 + 1)
+    const seededArmorSlotRewards = Math.floor(random() * 3 + 1)
     armorSlotRewards.value = `Armor Slots +${seededArmorSlotRewards}`
     luaContent+=`\nsoraMaxArmorSlots(${seededArmorSlotRewards})`
 
     //Seed accessory slots 
-    const seededAccessorySlotRewards = Math.floor(Math.random() * 3 + 1)
+    const seededAccessorySlotRewards = Math.floor(random() * 3 + 1)
     accessorySlotRewards.value = `Accessory Slots +${seededAccessorySlotRewards}`
     luaContent+=`\nsoraMaxAccesorySlots(${seededAccessorySlotRewards})`
 
-    const seededItemSlotRewards = Math.floor(Math.random() * 7 + 1)
+    const seededItemSlotRewards = Math.floor(random() * 7 + 1)
     itemSlotRewards.value = `Item Slots +${seededItemSlotRewards}`
     luaContent+=`\nsoraMaxItemSlots(${seededItemSlotRewards})`
 
     //Seed Consumable items (WriteByte)
-    const itemAmount = Math.floor(Math.random() * 10 + 1)
+    const itemAmount = Math.floor(random() * 10 + 1)
     const itemController = []
     for (let i = 0; i < itemAmount; i++) {
-        const item = consumables[Math.floor(Math.random() * (consumables.length - 1))]
-        const amount = Math.floor(Math.random() * 7 + 1)
+        const item = consumables[Math.floor(random() * (consumables.length - 1))]
+        const amount = Math.floor(random() * 7 + 1)
         if(itemController.includes(item.name)) {
             continue
         }
@@ -514,9 +518,9 @@ async function generate() {
 
     //Seed Armor (WriteByte)
     //TODO: give sora armor slots
-    const armorAmount = Math.floor(Math.random() * seededArmorSlotRewards + 1)
+    const armorAmount = Math.floor(random() * seededArmorSlotRewards + 1)
     for (let i = 0; i < armorAmount; i++) {
-        const item = armor[Math.floor(Math.random() * (armor.length - 1))]
+        const item = armor[Math.floor(random() * (armor.length - 1))]
         if(usedArmor.value.includes(item.name)) {
             continue
         }
@@ -526,9 +530,9 @@ async function generate() {
 
     //Seed Acessories (WriteByte)
     //TODO: give sora acessory slots
-    const acessoryAmount = Math.floor(Math.random() * seededAccessorySlotRewards)
+    const acessoryAmount = Math.floor(random() * seededAccessorySlotRewards)
     for (let i = 0; i < acessoryAmount; i++) {
-        const item = acessories[Math.floor(Math.random() * (acessories.length - 1))]
+        const item = acessories[Math.floor(random() * (acessories.length - 1))]
         if(usedAcessories.value.includes(item.name)) {
             continue
         }
@@ -538,11 +542,11 @@ async function generate() {
 
     //Seed Magic (WriteByte)
     //TODO: show proper names 
-    const magicAmount = Math.floor(Math.random() * (magic.length + 1))
+    const magicAmount = Math.floor(random() * (magic.length + 1))
     const magicController = []
     for (let i = 0; i < magicAmount; i++) {
-        const item = magic[Math.floor(Math.random() * (magic.length - 1))]
-        const magicTier = Math.floor(Math.random() * 3) + 1;
+        const item = magic[Math.floor(random() * (magic.length - 1))]
+        const magicTier = Math.floor(random() * 3) + 1;
         if(magicController.includes(item.name)) {
             continue
         }
@@ -551,9 +555,9 @@ async function generate() {
         luaContent+=`\nWriteByte(Save + ${item.hex}, ${magicTier})`
     }
 
-    const summonAmount = Math.floor(Math.random() * (summons.length + 1))
+    const summonAmount = Math.floor(random() * (summons.length + 1))
     for (let i = 0; i < summonAmount; i++) {
-        const item = summons[Math.floor(Math.random() * (summons.length - 1))]
+        const item = summons[Math.floor(random() * (summons.length - 1))]
         if(usedSummons.value.includes(item.name)) {
             continue
         }
@@ -562,9 +566,25 @@ async function generate() {
         luaContent+=`\nWriteShort(Save + ${item.hex}, ReadShort(Save + ${item.hex}) | ${item.bitMask})`
     }
 
-    const driveAmount = Math.floor(Math.random() * (drives.length + 1))
+    const equippedDriveWeaponForms = new Set()
+    const equipDriveWeapon = (form) => {
+        if (!form.weaponOffset) {
+            throw new Error(`Missing weapon offset for ${form.name}`)
+        }
+        if (equippedDriveWeaponForms.has(form.name)) {
+            return
+        }
+
+        const formKeyblade = keyblades[Math.floor(random() * keyblades.length)]
+        luaContent+=`\nWriteByte(Save + ${formKeyblade.hex}, 1)`
+        luaContent+=`\nWriteShort(Save + ${form.weaponOffset}, ${formKeyblade.id})`
+        driveWeapons.value.push(formKeyblade.name + ` (${form.name} Keyblade)`)
+        equippedDriveWeaponForms.add(form.name)
+    }
+
+    const driveAmount = Math.floor(random() * (drives.length + 1))
     for (let i = 0; i < driveAmount; i++) {
-        const item = drives[Math.floor(Math.random() * drives.length)]
+        const item = drives[Math.floor(random() * drives.length)]
         if(usedDrives.value.includes(item.name)) {
             continue
         }
@@ -572,29 +592,15 @@ async function generate() {
         usedDrives.value.push(item.name)
         luaContent+=`\nWriteShort(Save + ${item.hex}, ReadShort(Save + ${item.hex}) | ${item.bitMask})`
         if (item.weaponOffset) {
-            const formKeyblade = keyblades[Math.floor(Math.random() * keyblades.length)]
-            luaContent+=`\nWriteByte(Save + ${formKeyblade.hex}, 1)`
-            luaContent+=`\nWriteShort(Save + ${item.weaponOffset}, ${formKeyblade.id})`
-
-            switch (item.name) {
-                case "Valor Form":
-                    driveWeapons.value.push(formKeyblade.name + " (Valor Form Keyblade)")
-                    break
-                case "Master Form":
-                    driveWeapons.value.push(formKeyblade.name + " (Master Form Keyblade)")
-                    break
-                case "Final Form":
-                    driveWeapons.value.push(formKeyblade.name + " (Final Form Keyblade)")
-                    break
-            }
+            equipDriveWeapon(item)
         }
     }
 
     //Seed Sora Abilities (WriteShort)
-    const soraAbilitiesAmount = Math.floor(Math.random() * 75 + 5)
+    const soraAbilitiesAmount = Math.floor(random() * 75 + 5)
     let soraHex = 0x2544
     for (let i = 0; i < soraAbilitiesAmount; i++) {
-        const ability = soraAbilities[Math.floor(Math.random() * (soraAbilities.length - 1))]
+        const ability = soraAbilities[Math.floor(random() * (soraAbilities.length - 1))]
         if (usedSoraAbilities.value.includes(ability)) {
             continue
         }
@@ -602,6 +608,23 @@ async function generate() {
         luaContent+=`\nWriteShort(Save + ${soraHex}, ${ability.hex})`
         soraHex += 2
     }
+
+    const autoDriveForms = {
+        "Auto Valor": "Valor Form",
+        "Auto Master": "Master Form",
+        "Auto Final": "Final Form"
+    }
+    for (const ability of usedSoraAbilities.value) {
+        const formName = autoDriveForms[ability.name]
+        if (formName && !equippedDriveWeaponForms.has(formName)) {
+            const form = drives.find((item) => item.name === formName)
+            if (!form) {
+                throw new Error(`Missing drive entry for ${formName}`)
+            }
+            equipDriveWeapon(form)
+        }
+    }
+
     //Sort Sora Ability UI Array
     usedSoraAbilities.value.sort((a, b) => {
         const typeOrder = { Action: 0, Growth: 1, Support: 2 }
@@ -610,10 +633,10 @@ async function generate() {
 
 
     //Seed Donald Abilities (WriteShort)
-    const donaldAbilitiesAmount = Math.floor(Math.random() * 10 + 4)
+    const donaldAbilitiesAmount = Math.floor(random() * 10 + 4)
     let donaldHex = 0x2658
     for (let i = 0; i < donaldAbilitiesAmount; i++) {
-        const ability = donaldAbilities[Math.floor(Math.random() * (donaldAbilities.length - 1))]
+        const ability = donaldAbilities[Math.floor(random() * (donaldAbilities.length - 1))]
         if (usedDonaldAbilities.value.includes(ability)) {
             continue
         }
@@ -628,10 +651,10 @@ async function generate() {
     })
 
     //Seed Goofy Abilities (WriteShort)
-    const goofyAbilitiesAmount = Math.floor(Math.random() * 16 + 2)
+    const goofyAbilitiesAmount = Math.floor(random() * 16 + 2)
     let goofyHex = 0x276C
     for (let i = 0; i < goofyAbilitiesAmount; i++) {
-        const ability = goofyAbilities[Math.floor(Math.random() * (goofyAbilities.length - 1))]
+        const ability = goofyAbilities[Math.floor(random() * (goofyAbilities.length - 1))]
         if (usedGoofyAbilities.value.includes(ability)) {
             continue
         }
@@ -647,17 +670,17 @@ async function generate() {
 
 
     //Seed max hp
-    const seededHpRewards = Math.floor(Math.random() * 20 + 1)
+    const seededHpRewards = Math.floor(random() * 20 + 1)
     hpRewards.value = `HP increase x${seededHpRewards}`
     luaContent+=`\nsoraMaxHp(${seededHpRewards})`
 
     //Seed max mp
-    const seededMpRewards = Math.floor(Math.random() * 4 + 1)
+    const seededMpRewards = Math.floor(random() * 4 + 1)
     mpRewards.value = `MP increase x${seededMpRewards}`
     luaContent+=`\nsoraMaxMp(${seededMpRewards})`
 
     //Seed max drive
-    const seededDriveRewards = Math.floor(Math.random() * 6 + 1)
+    const seededDriveRewards = Math.floor(random() * 6 + 1)
     driveRewards.value = `Drive increase x${seededDriveRewards}`
     luaContent+=`\nsoraMaxDrive(${seededDriveRewards})`
 
@@ -702,6 +725,21 @@ function download() {
     link.href = downloadLink.value
     link.download = 'DailyBoss.zip'
     link.click()
+}
+
+function createSeed(seed) {
+    let state = 2166136261
+    for (const char of String(seed)) {
+        state = Math.imul(state ^ char.charCodeAt(0), 16777619)
+    }
+    state >>>= 0
+
+    return () => {
+        let t = state += 0x6D2B79F5
+        t = Math.imul(t ^ (t >>> 15), t | 1)
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+    }
 }
 </script>
 
