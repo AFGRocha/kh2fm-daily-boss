@@ -167,16 +167,14 @@ function soraMaxItemSlots(itemSlotRewards)
 end
 
 
--- Not working
 function mulanAndTronFix()
-	-- Mulan
-	WriteShort(Save + 0x2AA8, 0x00CF)
-	WriteShort(Save + 0x2AA8 + 2, 0x01B2)
-	WriteShort(Save + 0x2AA8 + 4, 0x01B3)
-	-- Tron
-	WriteShort(Save + 0x3120, 0x00D3)
-	WriteShort(Save + 0x3120 + 2, 0x01BC)
-	WriteShort(Save + 0x3120 + 4, 0x00D7)
+	-- Equip these abilities directly because boss warps skip their story unlock flags.
+	WriteShort(Save + 0x2AA8, 0x80CF)
+	WriteShort(Save + 0x2AAA, 0x81B2)
+	WriteShort(Save + 0x2AAC, 0x81B3)
+	WriteShort(Save + 0x3120, 0x80D3)
+	WriteShort(Save + 0x3122, 0x81BC)
+	WriteShort(Save + 0x3124, 0x80D7)
 end
 
 
