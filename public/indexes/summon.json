@@ -1,0 +1,6 @@
+[
+    { "name": "Baseball Charm", "hex": "0x36C0", "bitMask": "0x0008" },
+    { "name": "Lamp Charm", "hex": "0x36C4", "bitMask": "0x0010" },
+    { "name": "Ukulele Charm", "hex": "0x36C0", "bitMask": "0x0001" },
+    { "name": "Feather Charm", "hex": "0x36C4", "bitMask": "0x0020" }
+]

@@ -26,6 +26,9 @@
                     <div class="game-object-row seeded-stock" v-for="value in usedStock">
                         <span class="game-object-type stock-label">Stock</span><span class="game-object-name seeded-stock-name"><img height="22" width="27" src="/assets/icons/stock_icon.png">{{ value }}</span>
                     </div>
+                    <div class="game-object-row seeded-magic" v-for="value in usedSummons">
+                        <span class="game-object-type magic-label">Summon</span><span class="game-object-name seeded-magic-name"><img height="24" width="27" src="/assets/icons/magic_icon.png">{{ value }}</span>
+                    </div>
                     <div class="game-object-row seeded-stats">
                         <span class="game-object-type stats-label">Stats</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/hp_icon.png">{{ hpRewards }}</span>
                     </div>
@@ -41,9 +44,6 @@
                     <div class="game-object-row seeded-stats">
                         <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/acsup_icon.png">{{ accessorySlotRewards }}</span>
                     </div>
-                </div>
-                <div v-for="value in usedDrives">
-                    <h3>-{{ value }}</h3>
                 </div>
             </div>
             <div class="seeded-table">
@@ -86,6 +86,7 @@ let usedArmor = ref([])
 let usedAcessories = ref([])
 let usedMagic = ref([])
 let usedDrives = ref([])
+let usedSummons = ref([])
 let usedSoraAbilities = ref([])
 let usedDonaldAbilities = ref([])
 let usedGoofyAbilities = ref([])
@@ -435,6 +436,7 @@ async function generate() {
     const acessories = await fetch ("/indexes/acessories.json").then(function(response) { return response.json(); })
     const magic = await fetch ("/indexes/magic.json").then(function(response) { return response.json(); })
     const drives = await fetch ("/indexes/drive.json").then(function(response) { return response.json(); })
+    const summons = await fetch ("/indexes/summon.json").then(function(response) { return response.json(); })
     const soraAbilities = await fetch ("/indexes/sora.json").then(function(response) { return response.json(); })
     const donaldAbilities = await fetch ("/indexes/donald.json").then(function(response) { return response.json(); })
     const goofyAbilities = await fetch ("/indexes/goofy.json").then(function(response) { return response.json(); })
@@ -530,6 +532,17 @@ async function generate() {
         magicController.push(item.name)
         usedMagic.value.push(item.name + ' x' + magicTier)
         luaContent+=`\nWriteByte(Save + ${item.hex}, ${magicTier})`
+    }
+
+    const summonAmount = Math.floor(Math.random() * (summons.length + 1))
+    for (let i = 0; i < summonAmount; i++) {
+        const item = summons[Math.floor(Math.random() * (summons.length - 1))]
+        if(usedSummons.value.includes(item.name)) {
+            continue
+        }
+
+        usedSummons.value.push(item.name)
+        luaContent+=`\nWriteShort(Save + ${item.hex}, ReadShort(Save + ${item.hex}) | ${item.bitMask})`
     }
 
     //Seed Sora Abilities (WriteShort)
