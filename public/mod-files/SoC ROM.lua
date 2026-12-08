@@ -6,12 +6,20 @@ local gameVersion
 local Now
 local Save
 local Slot
+local BattleType
+local BattleEnd
+local CutsceneSkip
 local maxHp
 local maxMp
 local maxDrive
 local maxArmorSlots
 local maxAccessorySlots
 local autoLimitDisabled = false
+local stationLocation
+local isBossActive = false
+local isReturnPending = false
+local returnedToStation = false
+local previousBattleEnd = 0
 local EXPMultiplier = {{expMultiplier}}
 
 function _OnInit()
@@ -19,6 +27,14 @@ function _OnInit()
 	Now = nil
 	Save = nil
 	Slot = nil
+	BattleType = nil
+	BattleEnd = nil
+	CutsceneSkip = nil
+	stationLocation = nil
+	isBossActive = false
+	isReturnPending = false
+	returnedToStation = false
+	previousBattleEnd = 0
 
 	print("Station of Calling new-game setup initialized.")
 end
@@ -29,6 +45,9 @@ local function getVersion()
 		Now = 0x032BAE0
 		Save = 0x032BB30
 		Slot = 0x1C6C750
+		BattleType = 0x1C61958
+		BattleEnd = 0x1D490C0
+		CutsceneSkip = 0x035DE08
 	elseif GAME_ID == 0x431219CC and ENGINE_TYPE == "BACKEND" then
 		if ReadString(0x9A9330, 4) == "KH2J" then
 			print('Epic Version')
@@ -36,18 +55,27 @@ local function getVersion()
 			Now = 0x0716DF8
 			Save = 0x09A9330
 			Slot = 0x2A23018
+			BattleType = 0x2A10E84
+			BattleEnd = 0x2A0F760
+			CutsceneSkip = 0x0B64A1C
 		elseif ReadString(0x9A98B0, 4) == "KH2J" then
 			print('Steam Global Version')
 			gameVersion = 3
 			Now = 0x0717008
 			Save = 0x09A98B0
 			Slot = 0x2A23598
+			BattleType = 0x2A11404
+			BattleEnd = 0x2A0FCE0
+			CutsceneSkip = 0x0B64F9C
 		elseif ReadString(0x9A98B0,4) == 'KH2J' then
 			gameVersion = 4
 			print('Steam JP Version')
 			Now = 0x0717008
 			Sve = 0x2A0C540
 			Save = 0x09A98B0
+			BattleType = 0x2A11404
+			BattleEnd = 0x2A0FCE0
+			CutsceneSkip = 0x0B64F9C
 		else
 			gameVersion = -1
 			print("Unsupported PC game version")
@@ -56,6 +84,58 @@ local function getVersion()
 		gameVersion = -1
 		print("Unsupported game or Lua engine")
 	end
+end
+
+local function returnToStation()
+	if stationLocation == nil then
+		if ReadShort(Now) == 0x2002
+			and ReadShort(Now + 4) == 1
+			and ReadShort(Now + 8) == 1 then
+			stationLocation = {
+				world = ReadByte(Now),
+				room = ReadByte(Now + 1),
+				door = ReadShort(Now + 2),
+				map = ReadShort(Now + 4),
+				battle = ReadShort(Now + 6),
+				event = ReadShort(Now + 8)
+			}
+		end
+		return
+	end
+	if returnedToStation then return end
+
+	local world, room = ReadByte(Now), ReadByte(Now + 1)
+	local battleType, battleEnd = ReadByte(BattleType), ReadByte(BattleEnd)
+	local isAtStation = world == stationLocation.world and room == stationLocation.room
+	local inStationHub = world == 0x02 and (room == 0x20 or room == 0x21)
+
+	if not isBossActive and not inStationHub and battleType == 2 then
+		isBossActive = true
+	end
+	if isBossActive and battleType == 2 and battleEnd == 4 and previousBattleEnd ~= 4 then
+		isReturnPending = true
+		print("Boss victory detected.")
+	end
+
+	if isReturnPending then
+		if isAtStation and (battleType ~= 2 or battleEnd == 0) then
+			isReturnPending = false
+			returnedToStation = true
+		else
+			WriteByte(CutsceneSkip, 1)
+			WriteByte(Now, stationLocation.world)
+			WriteByte(Now + 1, stationLocation.room)
+			WriteShort(Now + 2, stationLocation.door)
+			WriteShort(Now + 4, stationLocation.map)
+			WriteShort(Now + 6, stationLocation.battle)
+			WriteShort(Now + 8, stationLocation.event)
+			WriteByte(Save + 0x0C, stationLocation.world)
+			WriteByte(Save + 0x0D, stationLocation.room)
+			WriteShort(Save + 0x0E, stationLocation.door)
+		end
+	end
+
+	previousBattleEnd = battleEnd
 end
 
 function _OnFrame()
@@ -90,6 +170,7 @@ function _OnFrame()
 		WriteByte(0x401451, EXPMultiplier)
 	end
 
+	returnToStation()
 
 	if ReadShort(Now) == 0x2002
 		and ReadShort(Now + 4) == 1
