@@ -21,8 +21,23 @@ local isReturnPending = false
 local returnedToStation = false
 local bossPhaseEnds = 0
 local phaseEndsToSkip = {{phaseEndsToSkip}}
+local bossName = {{bossName}}
 local previousBattleEnd = 0
 local EXPMultiplier = {{expMultiplier}}
+local bossStartedAt
+
+local difficultyNames = {
+	[0] = "Beginner",
+	[1] = "Standard",
+	[2] = "Proud",
+	[3] = "Critical"
+}
+
+local function set_clipboard(text)
+  local p = io.popen("clip.exe", "w")
+  p:write(text)
+  p:close()
+end
 
 function _OnInit()
 	gameVersion = 0
@@ -38,6 +53,7 @@ function _OnInit()
 	returnedToStation = false
 	bossPhaseEnds = 0
 	previousBattleEnd = 0
+	bossStartedAt = nil
 
 	print("Station of Calling new-game setup initialized.")
 end
@@ -114,6 +130,7 @@ local function returnToStation()
 
 	if not isBossActive and not inStationHub and battleType == 2 then
 		isBossActive = true
+		bossStartedAt = os and os.time and os.time() or nil
 	end
 	if isBossActive and battleType == 2 and battleEnd == 4 and previousBattleEnd ~= 4 then
 		if bossPhaseEnds < phaseEndsToSkip then
@@ -121,6 +138,19 @@ local function returnToStation()
 		else
 			isReturnPending = true
 			print("Boss victory detected.")
+			local elapsedSeconds = bossStartedAt and os and os.time and math.max(0, os.time() - bossStartedAt)
+			local duration = elapsedSeconds and string.format("%02d:%02d:%02d",
+				math.floor(elapsedSeconds / 3600),
+				math.floor(elapsedSeconds / 60) % 60,
+				elapsedSeconds % 60) or "unavailable"
+			local difficultyValue = ReadByte(Save + 0x2498)
+			local difficulty = difficultyNames[difficultyValue] or ("Unknown (" .. tostring(difficultyValue) .. ")")
+			set_clipboard("❤️ KH2FM Daily Boss \n⚔️ Boss: " .. bossName ..
+				"\n⚙️ Difficulty: " .. difficulty ..
+				"\n⏱️ Time: " .. duration ..
+				"\n\n http://localhost:3000")
+
+			print("Boss victory copied to clipboard.")
 		end
 	end
 
@@ -251,7 +281,7 @@ end
 
 function soraMaxItemSlots(itemSlotRewards)
 	if maxItemSlots == nil then
-		maxItemSlots = math.min(ReadByte(Save + 0x2502) + itemSlotRewards, 8)
+		maxItemSlots = ReadByte(Save + 0x2502) + itemSlotRewards
 		WriteByte(Save + 0x2502, maxItemSlots)
 	end
 end

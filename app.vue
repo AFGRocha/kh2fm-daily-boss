@@ -471,6 +471,7 @@ async function generate() {
     const luaResponse = await fetch(luaFile)
     let luaContent = await luaResponse.text()
     luaContent = luaContent.replace('{{level}}', daily.battleLevel);
+    luaContent = luaContent.replace('{{bossName}}', JSON.stringify(daily.name));
     
     const phaseEndSkips = {
         "Final Xemnas": 3,
@@ -504,7 +505,7 @@ async function generate() {
     accessorySlotRewards.value = `Accessory Slots +${seededAccessorySlotRewards}`
     luaContent+=`\nsoraMaxAccesorySlots(${seededAccessorySlotRewards})`
 
-    const seededItemSlotRewards = Math.floor(random() * 7 + 1)
+    const seededItemSlotRewards = Math.floor(random() * 4 + 1)
     itemSlotRewards.value = `Item Slots +${seededItemSlotRewards}`
     luaContent+=`\nsoraMaxItemSlots(${seededItemSlotRewards})`
 
@@ -587,7 +588,7 @@ async function generate() {
         }
 
         const formKeyblade = keyblades[Math.floor(random() * keyblades.length)]
-        luaContent+=`\nWriteByte(Save + ${formKeyblade.hex}, 1)`
+        //luaContent+=`\nWriteByte(Save + ${formKeyblade.hex}, 1)`
         luaContent+=`\nWriteShort(Save + ${form.weaponOffset}, ${formKeyblade.id})`
         driveWeapons.value.push(formKeyblade.name + ` (${form.name} Keyblade)`)
         equippedDriveWeaponForms.add(form.name)
