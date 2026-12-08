@@ -19,6 +19,8 @@ local stationLocation
 local isBossActive = false
 local isReturnPending = false
 local returnedToStation = false
+local bossPhaseEnds = 0
+local phaseEndsToSkip = {{phaseEndsToSkip}}
 local previousBattleEnd = 0
 local EXPMultiplier = {{expMultiplier}}
 
@@ -34,6 +36,7 @@ function _OnInit()
 	isBossActive = false
 	isReturnPending = false
 	returnedToStation = false
+	bossPhaseEnds = 0
 	previousBattleEnd = 0
 
 	print("Station of Calling new-game setup initialized.")
@@ -113,8 +116,12 @@ local function returnToStation()
 		isBossActive = true
 	end
 	if isBossActive and battleType == 2 and battleEnd == 4 and previousBattleEnd ~= 4 then
-		isReturnPending = true
-		print("Boss victory detected.")
+		if bossPhaseEnds < phaseEndsToSkip then
+			bossPhaseEnds = bossPhaseEnds + 1
+		else
+			isReturnPending = true
+			print("Boss victory detected.")
+		end
 	end
 
 	if isReturnPending then
@@ -244,7 +251,7 @@ end
 
 function soraMaxItemSlots(itemSlotRewards)
 	if maxItemSlots == nil then
-		maxItemSlots = ReadByte(Save + 0x2502) + itemSlotRewards
+		maxItemSlots = math.min(ReadByte(Save + 0x2502) + itemSlotRewards, 8)
 		WriteByte(Save + 0x2502, maxItemSlots)
 	end
 end

@@ -429,7 +429,10 @@ onMounted(() => {
 
 
 async function generate() {
-    const random = createSeed(12)
+    const now = new Date()
+    const seed = `${String(now.getUTCDate()).padStart(2, '0')}${String(now.getUTCMonth() + 1).padStart(2, '0')}${now.getUTCFullYear()}`
+    // testing examples 12 - shan yu, 28 - final xemnas 36 - dark thron
+    const random = createSeed(seed)
 
     const files = [
         '00battle.bin/Btlv.bin',
@@ -468,6 +471,14 @@ async function generate() {
     const luaResponse = await fetch(luaFile)
     let luaContent = await luaResponse.text()
     luaContent = luaContent.replace('{{level}}', daily.battleLevel);
+    
+    const phaseEndSkips = {
+        "Final Xemnas": 3,
+        "Data Xemnas": 1,
+        "Shadow Stalker into Dark Thorn": 1,
+        "Sark and MCP": 1
+    }
+    luaContent = luaContent.replace('{{phaseEndsToSkip}}', phaseEndSkips[daily.name] || 0);
 
     expMultiplier.value = Math.floor(random() * 5) + 1
     luaContent = luaContent.replace('{{expMultiplier}}', expMultiplier.value);
