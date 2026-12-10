@@ -84,9 +84,36 @@
         <div class="seed-footer">
             <div>
                 <p class="download-button" @click="download">Download Daily Seed</p>
-                <p class="how-to-play-button">How To Play</p>
+                <button class="how-to-play-button" type="button" @click="showHowToPlay = true">How To Play</button>
             </div>
             <p class="copyright-disclaimer">&copy; This is a non-profit fan mod. Kingdom Hearts 2 Final Mix is owned by Square Enix and Disney.</p>
+        </div>
+        <div
+            v-if="showHowToPlay"
+            class="modal-backdrop"
+            @click.self="showHowToPlay = false"
+            @keydown.esc.window="showHowToPlay = false"
+        >
+            <section class="how-to-play-modal" role="dialog" aria-modal="true" aria-labelledby="how-to-play-title">
+                <button class="modal-close-button" type="button" aria-label="Close" @click="showHowToPlay = false">&times;</button>
+                <h2 id="how-to-play-title">How To Play</h2>
+                <p>To play this mod you will need:</p> 
+                <ul>
+                    <li>A legal copy of Kingdom Hearts HD 1.5+2.5 ReMIX</li>
+                    <li>OpenKH</li>
+                    <li>.NET 8.0 Runtime</li>
+                </ul>
+                <div>
+                    <p>You can find a guide to install OpenKH here: <a href="https://gamebanana.com/tuts/19603" target="_blank" rel="noopener noreferrer">https://gamebanana.com/tuts/19603</a></p>
+                    <p>Once you are done setting up OpenKH for KH2FM you can download the daily seed and add it to your OpenKH Mod Manager and go into Mod Loader to Build and Run it or press F5.</p>
+                    <p>Note that everyday you need to replace your mod file with the new generated one.</p>
+                    <video width="640" height="360" controls>
+                        <source src="/assets/tutorial.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <p>All set, you can now start a new game and do your daily!</p>
+                </div>
+            </section>
         </div>
     </div>
 </template>
@@ -96,6 +123,23 @@ import { ref } from 'vue'
 import JSZip from 'jszip'
 
 const title = ref('KH2FM Daily Boss')
+const showHowToPlay = ref(false)
+const siteUrl = 'daily-kh2fm.vercel.app'
+
+useSeoMeta({
+    title: 'KH2FM Daily Boss',
+    description: 'Take on a Kingdom Hearts II Final Mix boss challenge every day with a randomized ability set. Developed by Daiki',
+    ogTitle: 'KH2FM Daily Boss',
+    ogDescription: 'Take on a Kingdom Hearts II Final Mix boss challenge every day with a randomized ability set. Developed by Daiki',
+    ogType: 'website',
+    ogUrl: siteUrl,
+    ogImage: `${siteUrl}/assets/icon.png`,
+    ogImageAlt: 'KH2FM Daily Boss',
+    twitterCard: 'summary',
+    twitterTitle: 'KH2FM Daily Boss',
+    twitterDescription: 'Take on a Kingdom Hearts II Final Mix boss challenge every day with a randomized ability set. Developed by Daiki',
+    twitterImage: `${siteUrl}/assets/icon.png`,
+})
 let fight = ref("")
 let usedKeyblade = ref("")
 let usedItems = ref([])
@@ -454,7 +498,8 @@ async function generate() {
         '00common.bds.script',
         'mod.yml',
         'dll/DailyBossInfo.dll',
-        'SoC ROM.lua'
+        'SoC ROM.lua',
+        "icon.png"
     ]
     const daily = bosses[Math.floor(random() * (bosses.length - 1))]
     const keyblades = await fetch ("/indexes/keyblade.json").then(function(response) { return response.json(); })
@@ -740,7 +785,11 @@ async function generate() {
 function download() {
     const link = document.createElement('a')
     link.href = downloadLink.value
-    link.download = 'DailyBoss.zip'
+    const date = new Date()
+    const day = String(date.getUTCDate()).padStart(2, '0')
+    const month = String(date.getUTCMonth() + 1).padStart(2, '0')
+    const year = date.getUTCFullYear()
+    link.download = `KHF2M_Daily_Boss_${day}-${month}-${year}.zip`
     link.click()
 }
 
@@ -812,12 +861,77 @@ body {
 }
 
 .how-to-play-button {
+    padding: 0;
+    border: 0;
     color: #0bcff9;
+    background: transparent;
     cursor: pointer;
     font-family: 'DFPW5', sans-serif;
     font-size: 40px;
     font-style: italic;
+    text-align: left;
     text-shadow: 2px 2px 4px #000000;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.how-to-play-modal {
+    position: relative;
+    box-sizing: border-box;
+    width: min(100%, 760px);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: 48px 30px 30px;
+    border-radius: 20px;
+    color: #fff;
+    background: #1d1d1d;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+    font-family: 'DFPW5', sans-serif;
+    font-size: 22px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.how-to-play-modal h2 {
+    margin-top: 0;
+    color: #0bcff9;
+}
+
+.how-to-play-modal a {
+    color: #0395b6;
+}
+
+.how-to-play-modal video {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    margin: 0 auto;
+}
+
+.modal-close-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    color: #fff;
+    background: transparent;
+    cursor: pointer;
+    font-family: sans-serif;
+    font-size: 28px;
+    line-height: 1;
 }
 
 .copyright-disclaimer {
