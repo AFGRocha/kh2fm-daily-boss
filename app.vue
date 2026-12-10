@@ -5,14 +5,14 @@
         </div>
         <div class="info-grid">
             <div class="seeded-boss">
-                <h2>{{ fight }}</h2>
-                <img class="boss-image" :src="'/assets/bosses/' + fight + '.webp'" />
+                <h2 v-if="fight">{{ fight }}</h2>
+                <img v-if="fight" class="boss-image" :src="'/assets/bosses/' + fight + '.webp'" />
             </div>
             <div class="seeded-table">
                 <div class="seeded-tab">Inventory and Stats</div>
                 <div class="seeded-inventory">
                     <div class="game-object-row seeded-weapons">
-                        <span class="game-object-type weapon-label">Weapon</span><span class="game-object-name seeded-weapon-name"><img height="29" width="21" src="/assets/icons/keyblade_icon.png">{{ usedKeyblade }}</span>
+                        <span class="game-object-type weapon-label">Weapon</span><span class="game-object-name seeded-weapon-name"><img height="29" width="21" src="/assets/icons/keyblade_icon.png"><span v-if="usedKeyblade">{{ usedKeyblade }}</span></span>
                     </div>
                     <div class="game-object-row seeded-weapons" v-for="value in driveWeapons">
                         <span class="game-object-type weapon-label">Weapon</span><span class="game-object-name seeded-weapon-name-drive"><img height="29" width="21" src="/assets/icons/keyblade_icon.png">{{ value }}</span>
@@ -36,22 +36,22 @@
                         <span class="game-object-type drive-label">Drive</span><span class="game-object-name seeded-drive-name"><img height="24" width="27" :src="'/assets/icons/' + value + '.png'">{{ value }}</span>
                     </div>
                     <div class="game-object-row seeded-stats">
-                        <span class="game-object-type stats-label">Stats</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/hp_icon.png">{{ hpRewards }}</span>
+                        <span class="game-object-type stats-label">Stats</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/hp_icon.png"><span v-if="hpRewards">{{ hpRewards }}</span></span>
                     </div>
                     <div class="game-object-row seeded-stats">
-                        <span class="game-object-type stats-label">Stats</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/mp_icon.png">{{ mpRewards }}</span>
+                        <span class="game-object-type stats-label">Stats</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/mp_icon.png"><span v-if="mpRewards">{{ mpRewards }}</span></span>
                     </div>
                     <div class="game-object-row seeded-stats">
-                        <span class="game-object-type stats-label">Stats</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/drive_icon.png">{{ driveRewards }}</span>
+                        <span class="game-object-type stats-label">Stats</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/drive_icon.png"><span v-if="driveRewards">{{ driveRewards }}</span></span>
                     </div>
                     <div class="game-object-row seeded-stats">
-                        <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/arsup_icon.png">{{ armorSlotRewards }}</span>
+                        <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/arsup_icon.png"><span v-if="armorSlotRewards">{{ armorSlotRewards }}</span></span>
                     </div>
                     <div class="game-object-row seeded-stats">
-                        <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/acsup_icon.png">{{ accessorySlotRewards }}</span>
+                        <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/acsup_icon.png"><span v-if="accessorySlotRewards">{{ accessorySlotRewards }}</span></span>
                     </div>
                     <div class="game-object-row seeded-stats">
-                        <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/itemup_icon.png">{{ itemSlotRewards }}</span>
+                        <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/itemup_icon.png"><span v-if="itemSlotRewards">{{ itemSlotRewards }}</span></span>
                     </div>
                     <div class="game-object-row seeded-stats">
                         <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="24" width="48" src="/assets/icons/charm.png">Exp multiplier x{{ expMultiplier }}</span>
@@ -124,7 +124,7 @@ import JSZip from 'jszip'
 
 const title = ref('KH2FM Daily Boss')
 const showHowToPlay = ref(false)
-const siteUrl = 'daily-kh2fm.vercel.app'
+const siteUrl = 'https://daily-kh2fm.vercel.app'
 
 useSeoMeta({
     title: 'KH2FM Daily Boss',
