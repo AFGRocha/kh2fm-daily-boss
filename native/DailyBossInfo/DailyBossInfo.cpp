@@ -18,6 +18,22 @@ std::uintptr_t g_fadeStatus = 0;
 InformationWindow g_openInformationWindow = nullptr;
 bool g_ready = false;
 
+std::size_t StringLength(const char* text)
+{
+    std::size_t length = 0;
+    while (text[length] != '\0')
+        ++length;
+    return length;
+}
+
+void CopyBytes(void* destination, const void* source, std::size_t length)
+{
+    auto* output = static_cast<unsigned char*>(destination);
+    const auto* input = static_cast<const unsigned char*>(source);
+    for (std::size_t index = 0; index < length; ++index)
+        output[index] = input[index];
+}
+
 bool IsReadableProtection(DWORD protection)
 {
     switch (protection & 0xFF)
@@ -36,7 +52,7 @@ bool IsReadableProtection(DWORD protection)
 
 std::uintptr_t FindSignature(const unsigned char* pattern, const char* mask)
 {
-    const auto length = std::strlen(mask);
+    const auto length = StringLength(mask);
     if (g_moduleBase == 0 || length == 0 || length > g_imageSize)
         return 0;
 
@@ -86,7 +102,7 @@ std::uintptr_t ResolveRelative(const unsigned char* pattern, const char* mask, s
         return 0;
 
     std::int32_t displacement = 0;
-    std::memcpy(&displacement, reinterpret_cast<const void*>(match + displacementOffset), sizeof(displacement));
+    CopyBytes(&displacement, reinterpret_cast<const void*>(match + displacementOffset), sizeof(displacement));
     return match + displacementOffset + sizeof(displacement) + displacement;
 }
 
@@ -108,7 +124,7 @@ bool ReadMemory(std::uintptr_t address, T& value)
     if (address > regionEnd || sizeof(value) > regionEnd - address)
         return false;
 
-    std::memcpy(&value, reinterpret_cast<const void*>(address), sizeof(value));
+    CopyBytes(&value, reinterpret_cast<const void*>(address), sizeof(value));
     return true;
 }
 
@@ -132,6 +148,11 @@ T FindFunction(const unsigned char* pattern, const char* mask)
 {
     return reinterpret_cast<T>(FindSignature(pattern, mask));
 }
+}
+
+extern "C" BOOL WINAPI DllMain(HINSTANCE, DWORD, LPVOID)
+{
+    return TRUE;
 }
 
 extern "C" __declspec(dllexport) void OnInit(wchar_t*)
