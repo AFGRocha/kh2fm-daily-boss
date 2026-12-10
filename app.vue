@@ -81,7 +81,13 @@
                 </div>
             </div>
         </div>
-        <button @click="download">Download</button>
+        <div class="seed-footer">
+            <div>
+                <p class="download-button" @click="download">Download Daily Seed</p>
+                <p class="how-to-play-button">How To Play</p>
+            </div>
+            <p class="copyright-disclaimer">&copy; This is a non-profit fan mod. Kingdom Hearts 2 Final Mix is owned by Square Enix and Disney.</p>
+        </div>
     </div>
 </template>
 
@@ -432,7 +438,7 @@ async function generate() {
     const now = new Date()
     const seed = `${String(now.getUTCDate()).padStart(2, '0')}${String(now.getUTCMonth() + 1).padStart(2, '0')}${now.getUTCFullYear()}`
     // testing examples 12 - shan yu, 28 - final xemnas 36 - dark thron
-    const random = createSeed(seed)
+    const random = createSeed(12)
 
     const files = [
         '00battle.bin/Btlv.bin',
@@ -529,7 +535,6 @@ async function generate() {
     }
 
     //Seed Armor (WriteByte)
-    //TODO: give sora armor slots
     const armorAmount = Math.floor(random() * seededArmorSlotRewards + 1)
     for (let i = 0; i < armorAmount; i++) {
         const item = armor[Math.floor(random() * (armor.length - 1))]
@@ -541,7 +546,6 @@ async function generate() {
     }
 
     //Seed Acessories (WriteByte)
-    //TODO: give sora acessory slots
     const acessoryAmount = Math.floor(random() * seededAccessorySlotRewards)
     for (let i = 0; i < acessoryAmount; i++) {
         const item = acessories[Math.floor(random() * (acessories.length - 1))]
@@ -787,6 +791,43 @@ body {
     padding-left: 100px;
 }
 
+.seed-footer {
+    background-image: url('/assets/footer_background.png');
+    height: 182px;
+    padding-left: 5%;
+    display: flex;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.download-button {
+    margin-top: 15px;
+    color: #fea316;
+    cursor: pointer;
+    font-family: 'DFPW5', sans-serif;
+    font-size: 40px;
+    font-style: italic;
+    text-shadow: 2px 2px 4px #000000;
+}
+
+.how-to-play-button {
+    color: #0bcff9;
+    cursor: pointer;
+    font-family: 'DFPW5', sans-serif;
+    font-size: 40px;
+    font-style: italic;
+    text-shadow: 2px 2px 4px #000000;
+}
+
+.copyright-disclaimer {
+    margin-top: 120px;
+    margin-right: 20px;
+    color: #35a2e7;
+    font-family: 'DFPW5', sans-serif;
+    font-size: 23px;
+    text-shadow: 2px 2px 4px #000000;
+}
+
 .title {
     font-family: 'KH2MENU', sans-serif;
     font-size: 30px;
@@ -807,8 +848,8 @@ body {
 
 .seeded-boss {
     width: 25%;
-    height: 70%;
-    margin: 80px 20px;
+    height: 80%;
+    margin: 50px 20px;
     color: #fff;
     border-radius: 20px;
     background-color: #4e4e4e23;
@@ -821,7 +862,7 @@ body {
 
 .info-grid {
     display: flex;
-    height: 70vh;
+    height: 60vh;
     width: 100%;
     font-family: 'DFPW5', sans-serif;
     text-shadow: 2px 2px 4px #000000;
