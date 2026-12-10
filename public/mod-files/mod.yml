@@ -1,6 +1,11 @@
 title: Daily Boss Mod
-description: Starts game on the Station of Calling to allow player to navigate menu before the boss and gather a few levels from the Bulky Vendors.
+originalAuthor: Daiki
+description: Based on mods made by SonicShadowSilver2 and TopazTK. Starts game on the Station of Calling to allow player to navigate menu before the boss and gather a few levels from the Bulky Vendors.
 assets:
+- name: dll/DailyBossInfo.dll
+  method: copy
+  source:
+  - name: dll/DailyBossInfo.dll
 - name: scripts/SoC ROM.lua
   method: copy
   source:

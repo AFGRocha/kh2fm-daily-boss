@@ -438,7 +438,7 @@ async function generate() {
     const now = new Date()
     const seed = `${String(now.getUTCDate()).padStart(2, '0')}${String(now.getUTCMonth() + 1).padStart(2, '0')}${now.getUTCFullYear()}`
     // testing examples 12 - shan yu, 28 - final xemnas 36 - dark thron
-    const random = createSeed(12)
+    const random = createSeed(seed)
 
     const files = [
         '00battle.bin/Btlv.bin',
@@ -453,6 +453,7 @@ async function generate() {
         'ard/tt33/map.script',
         '00common.bds.script',
         'mod.yml',
+        'dll/DailyBossInfo.dll',
         'SoC ROM.lua'
     ]
     const daily = bosses[Math.floor(random() * (bosses.length - 1))]

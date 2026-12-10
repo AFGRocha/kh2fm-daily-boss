@@ -1,6 +1,6 @@
 LUAGUI_NAME = "Daily Boss Mod"
-LUAGUI_AUTH = "Daiki, based on GoA made by SonicShadowSilver2"
-LUAGUI_DESC = "Starts game on the Station of Calling to allow player to navigate menu before the boss and gather a few levels from the Bulky Vendors."
+LUAGUI_AUTH = "Daiki"
+LUAGUI_DESC = "Based on mods made by SonicShadowSilver2 and TopazTK. Starts game on the Station of Calling to allow player to navigate menu before the boss and gather a few levels from the Bulky Vendors."
 
 local gameVersion
 local Now
@@ -25,6 +25,8 @@ local bossName = {{bossName}}
 local previousBattleEnd = 0
 local EXPMultiplier = {{expMultiplier}}
 local bossStartedAt
+local informationRequestSent = false
+local informationWriteFailureLogged = false
 
 local difficultyNames = {
 	[0] = "Beginner",
@@ -37,6 +39,72 @@ local function set_clipboard(text)
   local p = io.popen("clip.exe", "w")
   p:write(text)
   p:close()
+end
+
+local function writeInformationRequest()
+	local message = "Daily completed! Result copied to clipboard."
+	local specialCharacters = {
+		[" "] = 0x01,
+		["!"] = 0x48,
+		["."] = 0x4F
+	}
+	local bytes = {}
+
+	for index = 1, #message do
+		local character = message:sub(index, index)
+		local characterCode = character:byte()
+		local encodedCharacter
+
+		if characterCode >= 0x61 and characterCode <= 0x7A then
+			encodedCharacter = characterCode + 0x39
+		elseif characterCode >= 0x41 and characterCode <= 0x5A then
+			encodedCharacter = characterCode - 0x13
+		elseif characterCode >= 0x30 and characterCode <= 0x39 then
+			encodedCharacter = characterCode + 0x60
+		else
+			encodedCharacter = specialCharacters[character]
+		end
+
+		if encodedCharacter == nil then
+			if not informationWriteFailureLogged then
+				print("Information Bar message contains an unsupported character.")
+				informationWriteFailureLogged = true
+			end
+			return false
+		end
+
+		bytes[#bytes + 1] = encodedCharacter
+	end
+
+	bytes[#bytes + 1] = 0
+	if ReadByte(0x800000) ~= 0 then
+		return false
+	end
+
+	for index, byte in ipairs(bytes) do
+		local address = 0x800004 + index - 1
+		WriteByte(address, byte)
+		if ReadByte(address) ~= byte then
+			if not informationWriteFailureLogged then
+				print("Information Bar text buffer read-back failed.")
+				informationWriteFailureLogged = true
+			end
+			return false
+		end
+	end
+
+	WriteByte(0x800000, 1)
+	if ReadByte(0x800000) ~= 1 then
+		if not informationWriteFailureLogged then
+			print("Information Bar request flag read-back failed.")
+			informationWriteFailureLogged = true
+		end
+		return false
+	end
+
+	informationWriteFailureLogged = false
+	print("Information Bar request queued.")
+	return true
 end
 
 function _OnInit()
@@ -54,6 +122,8 @@ function _OnInit()
 	bossPhaseEnds = 0
 	previousBattleEnd = 0
 	bossStartedAt = nil
+	informationRequestSent = false
+	informationWriteFailureLogged = false
 
 	print("Station of Calling new-game setup initialized.")
 end
@@ -208,6 +278,9 @@ function _OnFrame()
 	end
 
 	returnToStation()
+	if returnedToStation and not informationRequestSent then
+		informationRequestSent = writeInformationRequest()
+	end
 
 	if ReadShort(Now) == 0x2002
 		and ReadShort(Now + 4) == 1
