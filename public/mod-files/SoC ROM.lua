@@ -218,7 +218,7 @@ local function returnToStation()
 			set_clipboard("❤️ KH2FM Daily Boss \n⚔️ Boss: " .. bossName ..
 				"\n⚙️ Difficulty: " .. difficulty ..
 				"\n⏱️ Time: " .. duration ..
-				"\n\n http://localhost:3000")
+				"\n\n http://daily-kh2fm.vercel.app")
 
 			print("Boss victory copied to clipboard.")
 		end
