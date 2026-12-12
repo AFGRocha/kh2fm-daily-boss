@@ -1,5 +1,5 @@
 <template>
-    <div class="seed-background">
+    <div v-if="downloadLink" class="seed-background">
         <div class="seed-header">
             <div class="title">{{ title }}</div>
         </div>
@@ -80,7 +80,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div>  
         <div class="seed-footer">
             <div>
                 <p class="download-button" @click="download">Download Daily Seed</p>
@@ -115,6 +115,9 @@
                 </div>
             </section>
         </div>
+    </div>
+    <div v-else class="load">
+        <img class="loading-gif" height="200" width="200" src="/assets/heart.gif" />
     </div>
 </template>
 
@@ -1214,6 +1217,13 @@ body {
     background-color: #002168;
 }
 
+.load {
+    height: 100vh;
+    background-color: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
 /* The scrollbar itself */
 ::-webkit-scrollbar {
