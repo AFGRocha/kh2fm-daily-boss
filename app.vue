@@ -893,6 +893,7 @@ body {
     width: min(100%, 760px);
     max-height: calc(100vh - 32px);
     overflow-y: auto;
+    scrollbar-color: auto;
     padding: 48px 30px 30px;
     border-radius: 20px;
     color: #fff;
@@ -1015,6 +1016,7 @@ body {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
+    scrollbar-color: auto;
 }   
 
 .game-object-row {
@@ -1244,6 +1246,6 @@ body {
 
 /* Hover effect */
 ::-webkit-scrollbar-thumb:hover {
-  background: none;
+  background: #9a9a9a;
 }
 </style>
