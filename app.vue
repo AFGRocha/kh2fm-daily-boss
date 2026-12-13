@@ -2,6 +2,7 @@
     <div v-if="downloadLink" class="seed-background">
         <div class="seed-header">
             <div class="title">{{ title }}</div>
+            <div @click="randomSeed" class="sub-action">Finished and want more? Randomize a boss by clicking here!</div>
         </div>
         <div class="info-grid">
             <div class="seeded-boss">
@@ -83,7 +84,8 @@
         </div>  
         <div class="seed-footer">
             <div>
-                <p class="download-button" @click="download">Download Daily Seed</p>
+                <p v-if="seedParam" class="download-button" @click="download">Download Seed</p>
+                <p v-else class="download-button" @click="download">Download Daily Seed</p>
                 <button class="how-to-play-button" type="button" @click="showHowToPlay = true">How To Play</button>
             </div>
             <p class="copyright-disclaimer">&copy; This is a non-profit fan mod. Kingdom Hearts 2 Final Mix is owned by Square Enix and Disney.</p>
@@ -164,6 +166,8 @@ let accessorySlotRewards = ref("")
 let itemSlotRewards = ref("")
 let expMultiplier = ref(0)
 
+let seedParam = ref("")
+let today = ref("")
 let downloadLink = ref(null)
 
 const bosses = [
@@ -482,9 +486,19 @@ onMounted(() => {
 
 
 async function generate() {
-    const now = new Date()
-    const seed = `${String(now.getUTCDate()).padStart(2, '0')}${String(now.getUTCMonth() + 1).padStart(2, '0')}${now.getUTCFullYear()}`
-    // testing examples 12 - shan yu, 28 - final xemnas 36 - dark thron
+    const urlParams = new URLSearchParams(window.location.search);
+    seedParam.value = urlParams.get("seed");
+    let seed = ''
+    if (seedParam.value) {
+        seed = seedParam.value
+        today.value = seedParam.value
+    } else {
+        const now = new Date()
+        seed = `${String(now.getUTCDate()).padStart(2, '0')}${String(now.getUTCMonth() + 1).padStart(2, '0')}${now.getUTCFullYear()}`
+        today.value = `${String(now.getUTCDate()).padStart(2, '0')}/${String(now.getUTCMonth() + 1).padStart(2, '0')}/${now.getUTCFullYear()}`
+    }
+
+    // testing examples 12 - shan yu, 28 - final xemnas, 36 - dark thron
     const random = createSeed(seed)
 
     const files = [
@@ -520,13 +534,23 @@ async function generate() {
 
     const luaFile = '/mod-files/' + encodeURIComponent('SoC ROM.lua')
     const openkhScriptFile = '/mod-files/ard/tt33/' + encodeURIComponent('btl.script')
-    
-    
+    const modYmlFile = '/mod-files/' + encodeURIComponent('mod.yml')
 
+    const modYmlResponse = await fetch(modYmlFile)
+    let modYmlContent = await modYmlResponse.text()
+    modYmlContent = modYmlContent.replace('{{date}}', today.value)
+    console.log(modYmlContent)
+    
     const luaResponse = await fetch(luaFile)
     let luaContent = await luaResponse.text()
     luaContent = luaContent.replace('{{level}}', daily.battleLevel);
     luaContent = luaContent.replace('{{bossName}}', JSON.stringify(daily.name));
+
+    if(seedParam.value) {
+        luaContent = luaContent.replace('{{seedParam}}', JSON.stringify(seedParam.value));
+    } else {
+        luaContent = luaContent.replace('{{seedParam}}', 'nil');
+    }
     
     const phaseEndSkips = {
         "Final Xemnas": 3,
@@ -765,6 +789,11 @@ async function generate() {
         continue
     }
 
+    if (path === 'mod.yml') {
+        zip.file(path, modYmlContent)
+        continue
+    }
+
     const response = await fetch(
         '/mod-files/' + path.split('/').map(encodeURIComponent).join('/')
     )
@@ -788,11 +817,8 @@ async function generate() {
 function download() {
     const link = document.createElement('a')
     link.href = downloadLink.value
-    const date = new Date()
-    const day = String(date.getUTCDate()).padStart(2, '0')
-    const month = String(date.getUTCMonth() + 1).padStart(2, '0')
-    const year = date.getUTCFullYear()
-    link.download = `KHF2M_Daily_Boss_${day}-${month}-${year}.zip`
+    const date = today.value.replace(/\//g, '-')
+    link.download = `KHF2M_Daily_Boss_${date}.zip`
     link.click()
 }
 
@@ -810,6 +836,12 @@ function createSeed(seed) {
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296
     }
 }
+
+async function randomSeed() {
+    const randomNum = Math.floor(Math.random() * 100000000).toString()
+    window.location.assign(`/?seed=${randomNum}`)
+}
+
 </script>
 
 <style>
@@ -831,6 +863,7 @@ body {
     display: block;
     margin: 0;
     padding: 0;
+    background-color: #000012;
 }
 
 .seed-background {
@@ -842,6 +875,8 @@ body {
     height: 162px;
     padding-top: 20px;
     padding-left: 100px;
+    display: flex;
+    justify-content: space-between; 
 }
 
 .seed-footer {
@@ -955,8 +990,25 @@ body {
     border-radius: 50px;
     padding: 15px 15px 20px 30px;
     width: 30%;
+    height: 50px;
     text-shadow: 2px 2px 4px #000000;
     box-shadow: inset 0.2em 0.2em 0.2em 0 rgba(0, 14, 255, 1), inset -0.2em -0.2em 0.2em 0 rgba(0, 4, 95, 1);
+}
+
+.sub-action {
+    font-family: 'DFPW5', sans-serif;
+    font-size: 20px;
+    color: #fff;
+    background: #00068075;
+    border-radius: 50px;
+    padding: 15px 15px 20px 30px;
+    width: 38%;
+    height: 30px;
+    margin-top: 10px;
+    margin-right: 30px;
+    text-shadow: 2px 2px 4px #000000;
+    box-shadow: inset 0.2em 0.2em 0.2em 0 rgba(0, 14, 255, 1), inset -0.2em -0.2em 0.2em 0 rgba(0, 4, 95, 1);
+    cursor: pointer;
 }
 
 .boss-image {

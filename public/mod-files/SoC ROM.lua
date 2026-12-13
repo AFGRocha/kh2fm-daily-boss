@@ -27,6 +27,7 @@ local EXPMultiplier = {{expMultiplier}}
 local bossStartedAt
 local informationRequestSent = false
 local informationWriteFailureLogged = false
+local seedParam = {{seedParam}}
 
 local difficultyNames = {
 	[0] = "Beginner",
@@ -42,12 +43,18 @@ local function set_clipboard(text)
 end
 
 local function writeInformationRequest()
-	local message = "Daily completed! Result copied to clipboard."
+	local message = ""
+	if seedParam == nil then
+		message = "Daily completed! Result copied to clipboard."
+	else
+		message = "Boss completed! Result copied to clipboard."
+	end
+
 	local specialCharacters = {
 		[" "] = 0x01,
 		["!"] = 0x48,
 		["."] = 0x4F
-	}
+	}	
 	local bytes = {}
 
 	for index = 1, #message do
@@ -215,10 +222,18 @@ local function returnToStation()
 				elapsedSeconds % 60) or "unavailable"
 			local difficultyValue = ReadByte(Save + 0x2498)
 			local difficulty = difficultyNames[difficultyValue] or ("Unknown (" .. tostring(difficultyValue) .. ")")
-			set_clipboard("❤️ KH2FM Daily Boss \n⚔️ Boss: " .. bossName ..
-				"\n⚙️ Difficulty: " .. difficulty ..
-				"\n⏱️ Time: " .. duration ..
-				"\n\n https://www.daily-kh2fm.com/")
+
+			if seedParam then
+				set_clipboard("❤️ KH2FM Random Boss \n⚔️ Boss: " .. bossName ..
+					"\n⚙️ Difficulty: " .. difficulty ..
+					"\n⏱️ Time: " .. duration ..
+					"\n\n https://www.daily-kh2fm.com/?seed=" .. seedParam)
+			else
+				set_clipboard("❤️ KH2FM Daily Boss \n⚔️ Boss: " .. bossName ..
+					"\n⚙️ Difficulty: " .. difficulty ..
+					"\n⏱️ Time: " .. duration ..
+					"\n\n https://www.daily-kh2fm.com/")
+			end
 
 			print("Boss victory copied to clipboard.")
 		end
