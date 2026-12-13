@@ -1,7 +1,7 @@
 <template>
     <div v-if="downloadLink" class="seed-background">
         <div class="seed-header">
-            <div class="title">{{ title }}</div>
+            <a class="title" href="/">{{ title }}</a>
             <div @click="randomSeed" class="sub-action">Finished and want more? Randomize a boss by clicking here!</div>
         </div>
         <div class="info-grid">
@@ -983,9 +983,11 @@ body {
 }
 
 .title {
+    display: block;
     font-family: 'KH2MENU', sans-serif;
     font-size: 30px;
     color: #fff;
+    text-decoration: none;
     background: #000680;
     border-radius: 50px;
     padding: 15px 15px 20px 30px;
