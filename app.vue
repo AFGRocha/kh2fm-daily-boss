@@ -1,125 +1,132 @@
 <template>
-    <div v-if="downloadLink" class="seed-background">
-        <div class="seed-header">
-            <a class="title" href="/">{{ title }}</a>
-            <div @click="randomSeed" class="sub-action">Finished and want more? Randomize a boss by clicking here!</div>
-        </div>
-        <div class="info-grid">
-            <div class="seeded-boss">
-                <h2 v-if="fight">{{ fight }}</h2>
-                <img v-if="fight" class="boss-image" :src="'/assets/bosses/' + fight + '.webp'" />
+    <div v-if="isMobile"> 
+        <div class="load">
+            <img class="loading-gif" height="200" width="200" src="/assets/heart.gif" />
+            <p>Not supported on mobile devices</p>
+        </div></div>
+    <div v-else>
+        <div v-if="downloadLink" class="seed-background">
+            <div class="seed-header">
+                <a class="title" href="/">{{ title }}</a>
+                <div @click="randomSeed" class="sub-action">Finished and want more? Randomize a boss by clicking here!</div>
             </div>
-            <div class="seeded-table">
-                <div class="seeded-tab">Inventory and Stats</div>
-                <div class="seeded-inventory">
-                    <div class="game-object-row seeded-weapons">
-                        <span class="game-object-type weapon-label">Weapon</span><span class="game-object-name seeded-weapon-name"><img height="29" width="21" src="/assets/icons/keyblade_icon.png"><span v-if="usedKeyblade">{{ usedKeyblade }}</span></span>
-                    </div>
-                    <div class="game-object-row seeded-weapons" v-for="value in driveWeapons">
-                        <span class="game-object-type weapon-label">Weapon</span><span class="game-object-name seeded-weapon-name-drive"><img height="29" width="21" src="/assets/icons/keyblade_icon.png">{{ value }}</span>
-                    </div>
-                    <div class="game-object-row seeded-armor" v-for="value in usedArmor">
-                        <span class="game-object-type armor-label">Armor</span><span class="game-object-name seeded-armor-name"><img height="26" width="27" src="/assets/icons/armor_icon.png">{{ value }}</span>
-                    </div>
-                    <div class="game-object-row seeded-accessories" v-for="value in usedAcessories">
-                        <span class="game-object-type accessory-label">Accessory</span><span class="game-object-name seeded-accessory-name"><img height="26" width="28" src="/assets/icons/accessory_icon.png">{{ value }}</span>
-                    </div>
-                    <div class="game-object-row seeded-items" v-for="value in usedItems">
-                        <span class="game-object-type item-label">Item</span><span class="game-object-name seeded-item-name"><img height="29" width="20" src="/assets/icons/item_icon.png">{{ value }}</span>
-                    </div>
-                    <div class="game-object-row seeded-stock" v-for="value in usedStock">
-                        <span class="game-object-type stock-label">Stock</span><span class="game-object-name seeded-stock-name"><img height="22" width="27" src="/assets/icons/stock_icon.png">{{ value }}</span>
-                    </div>
-                    <div class="game-object-row seeded-magic" v-for="value in usedSummons">
-                        <span class="game-object-type magic-label">Summon</span><span class="game-object-name seeded-magic-name"><img height="24" width="27" :src="'/assets/icons/' + value + '.png'">{{ value }}</span>
-                    </div>
-                    <div class="game-object-row seeded-drive" v-for="value in usedDrives">
-                        <span class="game-object-type drive-label">Drive</span><span class="game-object-name seeded-drive-name"><img height="24" width="27" :src="'/assets/icons/' + value + '.png'">{{ value }}</span>
-                    </div>
-                    <div class="game-object-row seeded-stats">
-                        <span class="game-object-type stats-label">Stats</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/hp_icon.png"><span v-if="hpRewards">{{ hpRewards }}</span></span>
-                    </div>
-                    <div class="game-object-row seeded-stats">
-                        <span class="game-object-type stats-label">Stats</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/mp_icon.png"><span v-if="mpRewards">{{ mpRewards }}</span></span>
-                    </div>
-                    <div class="game-object-row seeded-stats">
-                        <span class="game-object-type stats-label">Stats</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/drive_icon.png"><span v-if="driveRewards">{{ driveRewards }}</span></span>
-                    </div>
-                    <div class="game-object-row seeded-stats">
-                        <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/arsup_icon.png"><span v-if="armorSlotRewards">{{ armorSlotRewards }}</span></span>
-                    </div>
-                    <div class="game-object-row seeded-stats">
-                        <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/acsup_icon.png"><span v-if="accessorySlotRewards">{{ accessorySlotRewards }}</span></span>
-                    </div>
-                    <div class="game-object-row seeded-stats">
-                        <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/itemup_icon.png"><span v-if="itemSlotRewards">{{ itemSlotRewards }}</span></span>
-                    </div>
-                    <div class="game-object-row seeded-stats">
-                        <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="24" width="48" src="/assets/icons/charm.png">Exp multiplier x{{ expMultiplier }}</span>
+            <div class="info-grid">
+                <div class="seeded-boss">
+                    <h2 v-if="fight">{{ fight }}</h2>
+                    <img v-if="fight" class="boss-image" :src="'/assets/bosses/' + fight + '.webp'" />
+                </div>
+                <div class="seeded-table">
+                    <div class="seeded-tab">Inventory and Stats</div>
+                    <div class="seeded-inventory">
+                        <div class="game-object-row seeded-weapons">
+                            <span class="game-object-type weapon-label">Weapon</span><span class="game-object-name seeded-weapon-name"><img height="29" width="21" src="/assets/icons/keyblade_icon.png"><span v-if="usedKeyblade">{{ usedKeyblade }}</span></span>
+                        </div>
+                        <div class="game-object-row seeded-weapons" v-for="value in driveWeapons">
+                            <span class="game-object-type weapon-label">Weapon</span><span class="game-object-name seeded-weapon-name-drive"><img height="29" width="21" src="/assets/icons/keyblade_icon.png">{{ value }}</span>
+                        </div>
+                        <div class="game-object-row seeded-armor" v-for="value in usedArmor">
+                            <span class="game-object-type armor-label">Armor</span><span class="game-object-name seeded-armor-name"><img height="26" width="27" src="/assets/icons/armor_icon.png">{{ value }}</span>
+                        </div>
+                        <div class="game-object-row seeded-accessories" v-for="value in usedAcessories">
+                            <span class="game-object-type accessory-label">Accessory</span><span class="game-object-name seeded-accessory-name"><img height="26" width="28" src="/assets/icons/accessory_icon.png">{{ value }}</span>
+                        </div>
+                        <div class="game-object-row seeded-items" v-for="value in usedItems">
+                            <span class="game-object-type item-label">Item</span><span class="game-object-name seeded-item-name"><img height="29" width="20" src="/assets/icons/item_icon.png">{{ value }}</span>
+                        </div>
+                        <div class="game-object-row seeded-stock" v-for="value in usedStock">
+                            <span class="game-object-type stock-label">Stock</span><span class="game-object-name seeded-stock-name"><img height="22" width="27" src="/assets/icons/stock_icon.png">{{ value }}</span>
+                        </div>
+                        <div class="game-object-row seeded-magic" v-for="value in usedSummons">
+                            <span class="game-object-type magic-label">Summon</span><span class="game-object-name seeded-magic-name"><img height="24" width="27" :src="'/assets/icons/' + value + '.png'">{{ value }}</span>
+                        </div>
+                        <div class="game-object-row seeded-drive" v-for="value in usedDrives">
+                            <span class="game-object-type drive-label">Drive</span><span class="game-object-name seeded-drive-name"><img height="24" width="27" :src="'/assets/icons/' + value + '.png'">{{ value }}</span>
+                        </div>
+                        <div class="game-object-row seeded-stats">
+                            <span class="game-object-type stats-label">Stats</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/hp_icon.png"><span v-if="hpRewards">{{ hpRewards }}</span></span>
+                        </div>
+                        <div class="game-object-row seeded-stats">
+                            <span class="game-object-type stats-label">Stats</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/mp_icon.png"><span v-if="mpRewards">{{ mpRewards }}</span></span>
+                        </div>
+                        <div class="game-object-row seeded-stats">
+                            <span class="game-object-type stats-label">Stats</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/drive_icon.png"><span v-if="driveRewards">{{ driveRewards }}</span></span>
+                        </div>
+                        <div class="game-object-row seeded-stats">
+                            <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/arsup_icon.png"><span v-if="armorSlotRewards">{{ armorSlotRewards }}</span></span>
+                        </div>
+                        <div class="game-object-row seeded-stats">
+                            <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/acsup_icon.png"><span v-if="accessorySlotRewards">{{ accessorySlotRewards }}</span></span>
+                        </div>
+                        <div class="game-object-row seeded-stats">
+                            <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="19" width="48" src="/assets/icons/itemup_icon.png"><span v-if="itemSlotRewards">{{ itemSlotRewards }}</span></span>
+                        </div>
+                        <div class="game-object-row seeded-stats">
+                            <span class="game-object-type stats-label">Other</span><span class="game-object-name seeded-stats-name"><img height="24" width="48" src="/assets/icons/charm.png">Exp multiplier x{{ expMultiplier }}</span>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="seeded-table">
-                <div class="seeded-tab">Abilities</div>
-                <div class="seeded-inventory">
-                    <div class="game-object-row seeded-magic" v-for="value in usedMagic">
-                        <span class="game-object-type magic-label">Magic</span><span class="game-object-name seeded-magic-name"><img height="24" width="27" src="/assets/icons/magic_icon.png">{{ value }}</span>
-                    </div>
-                    <div class="game-object-row" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '')" v-for="value in usedSoraAbilities">
-                        <span class="game-object-type" :class="value.type.toLowerCase() + '-label'">{{ value.type }}</span><span class="game-object-name" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '') + '-name'"><img height="25" width="25" src="/assets/icons/ability_icon.png">{{ value.name }}</span>
-                    </div>
-                </div>
-            </div>
-            <div class="seeded-table">
-                <div class="seeded-tab">Donald & Goofy</div>
-                <div class="seeded-inventory">
-                    <div class="game-object-row" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '')" v-for="value in usedDonaldAbilities">
-                        <span class="game-object-type" :class="value.type.toLowerCase() + '-label'">{{ value.type }}</span><span class="game-object-name" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '') + '-name'"><img height="25" width="25" src="/assets/icons/ability_icon.png">{{ value.name }}</span>
-                    </div>
-                    <div class="game-object-row" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '')" v-for="value in usedGoofyAbilities">
-                        <span class="game-object-type" :class="value.type.toLowerCase() + '-label'">{{ value.type }}</span><span class="game-object-name" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '') + '-name'"><img height="25" width="25" src="/assets/icons/ability_icon.png">{{ value.name }}</span>
+                <div class="seeded-table">
+                    <div class="seeded-tab">Abilities</div>
+                    <div class="seeded-inventory">
+                        <div class="game-object-row seeded-magic" v-for="value in usedMagic">
+                            <span class="game-object-type magic-label">Magic</span><span class="game-object-name seeded-magic-name"><img height="24" width="27" src="/assets/icons/magic_icon.png">{{ value }}</span>
+                        </div>
+                        <div class="game-object-row" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '')" v-for="value in usedSoraAbilities">
+                            <span class="game-object-type" :class="value.type.toLowerCase() + '-label'">{{ value.type }}</span><span class="game-object-name" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '') + '-name'"><img height="25" width="25" src="/assets/icons/ability_icon.png">{{ value.name }}</span>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>  
-        <div class="seed-footer">
-            <div>
-                <p v-if="seedParam" class="download-button" @click="download">Download Seed</p>
-                <p v-else class="download-button" @click="download">Download Daily Seed</p>
-                <button class="how-to-play-button" type="button" @click="showHowToPlay = true">How To Play</button>
-            </div>
-            <p class="copyright-disclaimer">&copy; This is a non-profit fan mod. Kingdom Hearts 2 Final Mix is owned by Square Enix and Disney.</p>
-        </div>
-        <div
-            v-if="showHowToPlay"
-            class="modal-backdrop"
-            @click.self="showHowToPlay = false"
-            @keydown.esc.window="showHowToPlay = false"
-        >
-            <section class="how-to-play-modal" role="dialog" aria-modal="true" aria-labelledby="how-to-play-title">
-                <button class="modal-close-button" type="button" aria-label="Close" @click="showHowToPlay = false">&times;</button>
-                <h2 id="how-to-play-title">How To Play</h2>
-                <p>To play this mod you will need:</p> 
-                <ul>
-                    <li>A legal copy of Kingdom Hearts HD 1.5+2.5 ReMIX</li>
-                    <li>OpenKH</li>
-                    <li>.NET 8.0 Runtime</li>
-                </ul>
+                <div class="seeded-table">
+                    <div class="seeded-tab">Donald & Goofy</div>
+                    <div class="seeded-inventory">
+                        <div class="game-object-row" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '')" v-for="value in usedDonaldAbilities">
+                            <span class="game-object-type" :class="value.type.toLowerCase() + '-label'">{{ value.type }}</span><span class="game-object-name" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '') + '-name'"><img height="25" width="25" src="/assets/icons/ability_icon.png">{{ value.name }}</span>
+                        </div>
+                        <div class="game-object-row" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '')" v-for="value in usedGoofyAbilities">
+                            <span class="game-object-type" :class="value.type.toLowerCase() + '-label'">{{ value.type }}</span><span class="game-object-name" :class="'seeded-' + value.type.toLowerCase() + (value.type === 'Action' ? 's' : '') + '-name'"><img height="25" width="25" src="/assets/icons/ability_icon.png">{{ value.name }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>  
+            <div class="seed-footer">
                 <div>
-                    <p>You can find a guide to install OpenKH here: <a href="https://gamebanana.com/tuts/19603" target="_blank" rel="noopener noreferrer">https://gamebanana.com/tuts/19603</a></p>
-                    <p>Once you are done setting up OpenKH for KH2FM you can download the daily seed and add it to your OpenKH Mod Manager and go into Mod Loader to Build and Run it or press F5.</p>
-                    <p>Note that everyday you need to replace your mod file with the new generated one.</p>
-                    <video width="640" height="360" controls>
-                        <source src="/assets/tutorial.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                    <p>All set, you can now start a new game and do your daily!</p>
+                    <p v-if="seedParam" class="download-button" @click="download">Download Seed</p>
+                    <p v-else class="download-button" @click="download">Download Daily Seed</p>
+                    <button class="how-to-play-button" type="button" @click="showHowToPlay = true">How To Play</button>
                 </div>
-            </section>
+                <p class="copyright-disclaimer">&copy; This is a non-profit fan mod. Kingdom Hearts 2 Final Mix is owned by Square Enix and Disney.</p>
+            </div>
+            <div
+                v-if="showHowToPlay"
+                class="modal-backdrop"
+                @click.self="showHowToPlay = false"
+                @keydown.esc.window="showHowToPlay = false"
+            >
+                <section class="how-to-play-modal" role="dialog" aria-modal="true" aria-labelledby="how-to-play-title">
+                    <button class="modal-close-button" type="button" aria-label="Close" @click="showHowToPlay = false">&times;</button>
+                    <h2 id="how-to-play-title">How To Play</h2>
+                    <p>To play this mod you will need:</p> 
+                    <ul>
+                        <li>A legal copy of Kingdom Hearts HD 1.5+2.5 ReMIX</li>
+                        <li>OpenKH</li>
+                        <li>.NET 8.0 Runtime</li>
+                    </ul>
+                    <div>
+                        <p>You can find a guide to install OpenKH here: <a href="https://gamebanana.com/tuts/19603" target="_blank" rel="noopener noreferrer">https://gamebanana.com/tuts/19603</a></p>
+                        <p>Once you are done setting up OpenKH for KH2FM you can download the daily seed and add it to your OpenKH Mod Manager and go into Mod Loader to Build and Run it or press F5.</p>
+                        <p>Note that everyday you need to replace your mod file with the new generated one.</p>
+                        <video width="640" height="360" controls>
+                            <source src="/assets/tutorial.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <p>All set, you can now start a new game and do your daily!</p>
+                    </div>
+                </section>
+            </div>
         </div>
-    </div>
-    <div v-else class="load">
-        <img class="loading-gif" height="200" width="200" src="/assets/heart.gif" />
+        <div v-else class="load">
+            <img class="loading-gif" height="200" width="200" src="/assets/heart.gif" />
+        </div>
     </div>
 </template>
 
@@ -169,6 +176,7 @@ let expMultiplier = ref(0)
 let seedParam = ref("")
 let today = ref("")
 let downloadLink = ref(null)
+let isMobile = ref(false)
 
 const bosses = [
     // {
@@ -533,6 +541,12 @@ onMounted(() => {
 
 
 async function generate() {
+    isMobile.value = /Mobi|Android/i.test(navigator.userAgent);
+
+    if(isMobile.value) {
+        return
+    }
+
     const urlParams = new URLSearchParams(window.location.search);
     seedParam.value = urlParams.get("seed");
     let seed = ''
@@ -1345,6 +1359,9 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-direction: column;
+    color: #fff;
+    font-family: 'DFPW5', sans-serif;
 }
 
 /* The scrollbar itself */
