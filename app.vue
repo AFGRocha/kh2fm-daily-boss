@@ -618,7 +618,6 @@ async function generate() {
     const modYmlResponse = await fetch(modYmlFile)
     let modYmlContent = await modYmlResponse.text()
     modYmlContent = modYmlContent.replace('{{date}}', today.value)
-    console.log(modYmlContent)
     
     const luaResponse = await fetch(luaFile)
     let luaContent = await luaResponse.text()
@@ -952,6 +951,9 @@ body {
 
 .seed-header {
     background-image: url('/assets/header_background.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-size: 100%;
     height: 162px;
     padding-top: 20px;
     padding-left: 100px;
@@ -961,6 +963,9 @@ body {
 
 .seed-footer {
     background-image: url('/assets/footer_background.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-size: 100%;
     height: 182px;
     padding-left: 5%;
     display: flex;
@@ -973,7 +978,7 @@ body {
     color: #fea316;
     cursor: pointer;
     font-family: 'DFPW5', sans-serif;
-    font-size: 40px;
+    font-size: 2.1vw;
     font-style: italic;
     text-shadow: 2px 2px 4px #000000;
 }
@@ -985,7 +990,7 @@ body {
     background: transparent;
     cursor: pointer;
     font-family: 'DFPW5', sans-serif;
-    font-size: 40px;
+    font-size: 2.1vw;
     font-style: italic;
     text-align: left;
     text-shadow: 2px 2px 4px #000000;
@@ -1054,38 +1059,38 @@ body {
 }
 
 .copyright-disclaimer {
-    margin-top: 120px;
+    margin-top: 7vw;
     margin-right: 20px;
     color: #35a2e7;
     font-family: 'DFPW5', sans-serif;
-    font-size: 23px;
+    font-size: 1.2vw;
     text-shadow: 2px 2px 4px #000000;
 }
 
 .title {
     display: block;
     font-family: 'KH2MENU', sans-serif;
-    font-size: 30px;
+    font-size: 1.6vw;
     color: #fff;
     text-decoration: none;
     background: #000680;
     border-radius: 50px;
     padding: 15px 15px 20px 30px;
     width: 30%;
-    height: 50px;
+    height: 2.4vw;
     text-shadow: 2px 2px 4px #000000;
     box-shadow: inset 0.2em 0.2em 0.2em 0 rgba(0, 14, 255, 1), inset -0.2em -0.2em 0.2em 0 rgba(0, 4, 95, 1);
 }
 
 .sub-action {
     font-family: 'DFPW5', sans-serif;
-    font-size: 20px;
+    font-size: 1.1vw;
     color: #fff;
     background: #00068075;
     border-radius: 50px;
     padding: 15px 15px 20px 30px;
     width: 38%;
-    height: 30px;
+    height: 1.2vw;
     margin-top: 10px;
     margin-right: 30px;
     text-shadow: 2px 2px 4px #000000;
@@ -1094,8 +1099,8 @@ body {
 }
 
 .boss-image {
-    max-height: 350px;
-    max-width: 350px;
+    max-height: 37vh;
+    max-width: 20vw;
     margin: 20px;
 }
 
@@ -1103,6 +1108,7 @@ body {
     width: 25%;
     height: 80%;
     margin: 50px 20px;
+    font-size: 0.8vw;
     color: #fff;
     border-radius: 20px;
     background-color: #4e4e4e23;
@@ -1135,7 +1141,7 @@ body {
 
 .seeded-table {
     background-color: #1a1a1a;
-    font-size: 20px;
+    font-size: 1.1vw;
     border-radius: 20px;
     background-color: #4e4e4e23;
     box-shadow: inset 0.2em 0.2em 0.2em 0 rgba(255,255,255,0.5), inset -0.2em -0.2em 0.2em 0 rgba(0,0,0,0.5);
@@ -1195,7 +1201,7 @@ body {
     background-color: #3f0400;
     padding-left: 20px;
     gap: 10px;
-    font-size: 14px;
+    font-size: 0.8vw;
 }
 
 .weapon-label {
