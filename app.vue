@@ -200,282 +200,329 @@ const bosses = [
         world: "MU",
         localSet: 75,
         battleLevel: "0x00010", // MU profile level 10
+        difficulty: "Easy",
     },
     {
         name: "Storm Rider",
         world: "MU",
         localSet: 79,
         battleLevel: "0x00020", // MU profile level 35
+        difficulty: "Normal",
     },
     {
         name: "Thresholder and Possessor",
         world: "BB",
         localSet: 72,
         battleLevel: "0x00010", // BB profile level 13
+        difficulty: "Easy",
     },
     {
         name: "Shadow Stalker into Dark Thorn",
         world: "BB",
         localSet: 78,
         battleLevel: "0x00010", // BB profile level 13
+        difficulty: "Easy",
     },
     {
         name: "Xaldin",
         world: "BB",
         localSet: 82,
         battleLevel: "0x00020", // BB profile level 36
+        difficulty: "Normal",
     },
     {
         name: "Cerberus",
         world: "HE",
         localSet: 114,
         battleLevel: "0x00010", // HE profile level 16
+        difficulty: "Easy",
     },
     {
         name: "Hydra",
         world: "HE",
         localSet: 171,
         battleLevel: "0x00010", // HE profile level 16
+        difficulty: "Easy",
     },
     {
         name: "Hades",
         world: "HE",
         localSet: 201,
         battleLevel: "0x00020", // HE profile level 39
+        difficulty: "Normal",
     },
     {
         name: "Pete - Wharf",
         world: "WI",
         localSet: 53,
         battleLevel: "0x00010", // WI profile level 19
+        difficulty: "Easy",
     },
     {
         name: "Volcanic Lord and Blizzard Lord",
         world: "AL",
         localSet: 59,
         battleLevel: "0x00010", // AL profile level 22
+        difficulty: "Easy",
     },
     {
         name: "Jafar",
         world: "AL",
         localSet: 62,
         battleLevel: "0x00040", // AL profile level 40
+        difficulty: "Normal",
     },
     {
         name: "Prison Keeper",
         world: "NM",
         localSet: 52,
         battleLevel: "0x00010", // NM profile level 24
+        difficulty: "Easy",
     },
     {
         name: "Oogie Boogie",
         world: "NM",
         localSet: 55,
         battleLevel: "0x00010", // NM profile level 24
+        difficulty: "Normal",
     },
     {
         name: "The Experiment",
         world: "NM",
         localSet: 64,
         battleLevel: "0x00040", // NM profile level 41
+        difficulty: "Normal",
     },
     {
         name: "Scar",
         world: "LK",
         localSet: 55,
         battleLevel: "0x00010", // LK profile level 26
+        difficulty: "Normal",
     },
     {
         name: "Groundshaker",
         world: "LK",
         localSet: 59,
         battleLevel: "0x00040", // LK profile level 43
+        difficulty: "Normal",
     },
     {
         name: "Barbossa and Illuminator",
         world: "CA",
         localSet: 60,
         battleLevel: "0x00010", // CA profile level 20
+        difficulty: "Normal",
     },
     {
         name: "Grim Reaper II",
         world: "CA",
         localSet: 54,
         battleLevel: "0x00020", // CA profile level 37
+        difficulty: "Normal",
     },
     {
         name: "Hostile Program",
         world: "TR",
         localSet: 55,
         battleLevel: "0x00010", // TR profile level 28
+        difficulty: "Normal",
     },
     {
         name: "Sark and MCP",
         world: "TR",
         localSet: 58,
         battleLevel: "0x00040", // TR profile level 45
+        difficulty: "Normal",
     },
     {
         name: "Demyx",
         world: "HB",
         localSet: 55,
         battleLevel: "0x00080", // HB profile level 30
+        difficulty: "Normal",
     },
     {
         name: "Sephiroth",
         world: "HB",
         localSet: 75,
         battleLevel: "0x00004", // HB profile level 80
+        difficulty: "Superboss",
     },
     {
         name: "Roxas",
         world: "EH",
         localSet: 65,
         battleLevel: "0x00010", // EH profile level 50
+        difficulty: "Hard",
     },
     {
         name: "Xigbar",
         world: "EH",
         localSet: 57,
         battleLevel: "0x00010", // EH profile level 50
+        difficulty: "Hard",
     },
     {
         name: "Luxord",
         world: "EH",
         localSet: 58,
         battleLevel: "0x00010", // EH profile level 50
+        difficulty: "Hard",
     },
     {
         name: "Saix",
         world: "EH",
         localSet: 56,
         battleLevel: "0x00010", // EH profile level 50
+        difficulty: "Hard",
     },
     {
         name: "Xemnas",
         world: "EH",
         localSet: 59,
         battleLevel: "0x00010", // EH profile level 50
+        difficulty: "Hard",
     },
     {
         name: "Final Xemnas",
         world: "EH",
         localSet: 75,
         battleLevel: "0x00010", // EH profile level 50
+        difficulty: "Hard",
     },
     {
         name: "Vexen - Absent Silhouette",
         world: "HB",
         localSet: 120,
         battleLevel: "0x00002", // HB profile level 50
+        difficulty: "Hard",
     },
     {
         name: "Lexaeus - Absent Silhouette",
         world: "HB",
         localSet: 122,
         battleLevel: "0x00010", // HB profile level 8
+        difficulty: "Hard",
     },
     {
         name: "Zexion - Absent Silhouette",
         world: "HB",
         localSet: 124,
         battleLevel: "0x00010", // HB profile level 8
+        difficulty: "Hard",
     },
     {
         name: "Marluxia - Absent Silhouette",
         world: "HB",
         localSet: 126,
         battleLevel: "0x00004", // HB profile level 80
+        difficulty: "Hard",
     },
     {
         name: "Larxene - Absent Silhouette",
         world: "HB",
         localSet: 128,
         battleLevel: "0x00010", // HB profile level 8
+        difficulty: "Hard",
     },
     {
         name: "Lingering Will", 
         world: "DC",
         localSet: 68,
         battleLevel: "0x00008", // DC profile level 99
+        difficulty: "Superboss",
     },
     {
         name: "Data Xemnas",
         world: "EH",
         localSet: 103,
         battleLevel: "0x00008", // EH profile level 99
+        difficulty: "Superboss",
     },
     {
         name: "Data Xigbar",
         world: "EH",
         localSet: 107,
         battleLevel: "0x00008", // EH profile level 99
+        difficulty: "Superboss",
     },
     {
         name: "Data Xaldin",
         world: "BB",
         localSet: 98,
         battleLevel: "0x00008", // BB profile level 99
+        difficulty: "Superboss",
     },
     {
         name: "Data Vexen",
         world: "HB",
         localSet: 130,
         battleLevel: "0x00008", // HB profile level 99
+        difficulty: "Superboss",
     },
     {
         name: "Data Lexaeus",
         world: "HB",
         localSet: 132,
         battleLevel: "0x00008", // HB profile level 99
+        difficulty: "Superboss",
     },
     {
         name: "Data Zexion",
         world: "HB",
         localSet: 134,
         battleLevel: "0x00008", // HB profile level 99
+        difficulty: "Superboss",
     },
     {
         name: "Data Saix",
         world: "EH",
         localSet: 109,
         battleLevel: "0x00008", // EH profile level 99
+        difficulty: "Superboss",
     },
     {
         name: "Data Axel",
         world: "TT",
         localSet: 211,
         battleLevel: "0x00008", // TT profile level 99
+        difficulty: "Superboss",
     },
     {
         name: "Data Demyx",
         world: "HB",
         localSet: 140,
         battleLevel: "0x00008", // HB profile level 99
+        difficulty: "Superboss",
     },
     {
         name: "Data Luxord",
         world: "EH",
         localSet: 111,
         battleLevel: "0x00008", // EH profile level 99
+        difficulty: "Superboss",
     },
     {
         name: "Data Marluxia",
         world: "HB",
         localSet: 136,
         battleLevel: "0x00008", // HB profile level 99
+        difficulty: "Superboss",
     },
     {
         name: "Data Larxene",
         world: "HB",
         localSet: 138,
         battleLevel: "0x00008", // HB profile level 99
+        difficulty: "Superboss",
     },
     {
         name: "Data Roxas",
         world: "EH",
         localSet: 113,
         battleLevel: "0x00008", // EH profile level 99
+        difficulty: "Superboss",
     }
 ]
 
@@ -531,6 +578,24 @@ async function generate() {
     const goofyAbilities = await fetch ("/indexes/goofy.json").then(function(response) { return response.json(); })
 
     fight.value = daily.name
+
+    let btlvSourcePath
+    switch (daily.difficulty) {
+        case "Easy":
+            btlvSourcePath = 'station-btlv/Easy/Btlv.bin'
+            break;
+        case "Normal":
+            btlvSourcePath = 'station-btlv/Normal/Btlv.bin'
+            break;
+        case "Hard":
+            btlvSourcePath = 'station-btlv/Hard/Btlv.bin'
+            break;
+        case "Superboss":
+            btlvSourcePath = 'station-btlv/Superboss/Btlv.bin'
+            break;
+        default:
+            throw new Error(`Unknown boss difficulty: ${daily.difficulty}`)
+    }
 
     const luaFile = '/mod-files/' + encodeURIComponent('SoC ROM.lua')
     const openkhScriptFile = '/mod-files/ard/tt33/' + encodeURIComponent('btl.script')
@@ -794,12 +859,13 @@ async function generate() {
         continue
     }
 
+    const sourcePath = path === '00battle.bin/Btlv.bin' ? btlvSourcePath : path
     const response = await fetch(
-        '/mod-files/' + path.split('/').map(encodeURIComponent).join('/')
+        '/mod-files/' + sourcePath.split('/').map(encodeURIComponent).join('/')
     )
 
     if (!response.ok) {
-        throw new Error(`Failed to load ${path}`)
+        throw new Error(`Failed to load ${sourcePath}`)
     }
 
     zip.file(path, await response.arrayBuffer())
