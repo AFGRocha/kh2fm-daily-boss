@@ -1,12 +1,22 @@
-# Nuxt Example
+# How To Play
 
-Deploy your [Nuxt](https://nuxt.com) project to Vercel with zero configuration.
+To play this mod you will need:
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/examples/tree/main/framework-boilerplates/nuxtjs&template=nuxtjs)
+- A legal copy of Kingdom Hearts HD 1.5+2.5 ReMIX
+- OpenKH
+- .NET 8.0 Runtime
 
-_Live Example: https://nuxtjs-template.vercel.app_
+You can find a guide to install OpenKH here: <https://gamebanana.com/tuts/19603>
 
-Look at the [Nuxt 3 documentation](https://v3.nuxtjs.org) to learn more.
+Once you are done setting up OpenKH for KH2FM, download the daily seed and add it to your OpenKH Mod Manager. In Mod Loader, build and run it, or press F5.
+
+Note that every day you need to replace your mod file with the newly generated one.
+
+[Setting up the seed video tutorial](public/assets/tutorial.mp4)
+
+All set, you can now start a new game and do your daily!
+
+# Run locally
 
 ## Setup
 
@@ -31,18 +41,4 @@ Start the development server on http://localhost:3000
 npm run dev
 ```
 
-## Production
 
-Build the application for production:
-
-```bash
-npm run build
-```
-
-Locally preview production build:
-
-```bash
-npm run preview
-```
-
-Checkout the [deployment documentation](https://nuxt.com/docs/getting-started/deployment#presets) for more information.
