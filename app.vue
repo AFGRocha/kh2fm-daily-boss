@@ -136,7 +136,7 @@ import JSZip from 'jszip'
 
 const title = ref('KH2FM Daily Boss')
 const showHowToPlay = ref(false)
-const siteUrl = 'https://daily-kh2fm.com'
+const siteUrl = 'https://daily-kh2fm.vercel.app'
 
 useSeoMeta({
     title: 'KH2FM Daily Boss',
