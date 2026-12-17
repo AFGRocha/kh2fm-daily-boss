@@ -542,6 +542,7 @@ onMounted(() => {
 
 async function generate() {
     isMobile.value = /Mobi|Android/i.test(navigator.userAgent);
+    let weekSeeds = []
 
     if(isMobile.value) {
         return
@@ -555,11 +556,28 @@ async function generate() {
         today.value = seedParam.value
     } else {
         const now = new Date()
+        const startDate = new Date(now)
+        startDate.setUTCDate(now.getUTCDate() - now.getUTCDay())
+        for (let i = 0; i < now.getUTCDay(); i++) {
+            const date = new Date(startDate)
+            date.setUTCDate(startDate.getUTCDate() + i)
+            weekSeeds.push(`${String(date.getUTCDate()).padStart(2, '0')}${String(date.getUTCMonth() + 1).padStart(2, '0')}${date.getUTCFullYear()}`)
+        }
+
         seed = `${String(now.getUTCDate()).padStart(2, '0')}${String(now.getUTCMonth() + 1).padStart(2, '0')}${now.getUTCFullYear()}`
         today.value = `${String(now.getUTCDate()).padStart(2, '0')}/${String(now.getUTCMonth() + 1).padStart(2, '0')}/${now.getUTCFullYear()}`
     }
 
-    // testing examples 12 - shan yu, 28 - final xemnas, 36 - dark thron
+    const possibleBosses = []
+    for (const weekSeed of weekSeeds) {
+        const weekRandom = createSeed(weekSeed)
+        let weekDaily = bosses[Math.floor(weekRandom() * (bosses.length - 1))]
+        while (possibleBosses.includes(weekDaily.name)) {
+            weekDaily = bosses[Math.floor(weekRandom() * (bosses.length - 1))]
+        }
+        possibleBosses.push(weekDaily.name)
+    }
+
     const random = createSeed(seed)
 
     const files = [
@@ -579,7 +597,12 @@ async function generate() {
         'SoC ROM.lua',
         "icon.png"
     ]
-    const daily = bosses[Math.floor(random() * (bosses.length - 1))]
+    let daily = bosses[Math.floor(random() * (bosses.length - 1))]
+
+    while (possibleBosses.includes(daily.name)) {
+        daily = bosses[Math.floor(random() * (bosses.length - 1))]
+    }
+
     const keyblades = await fetch ("/indexes/keyblade.json").then(function(response) { return response.json(); })
     const consumables = await fetch ("/indexes/consumables.json").then(function(response) { return response.json(); })
     const armor = await fetch ("/indexes/armor.json").then(function(response) { return response.json(); })
