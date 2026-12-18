@@ -610,7 +610,8 @@ async function generate() {
     const magic = await fetch ("/indexes/magic.json").then(function(response) { return response.json(); })
     const drives = await fetch ("/indexes/drive.json").then(function(response) { return response.json(); })
     const summons = await fetch ("/indexes/summon.json").then(function(response) { return response.json(); })
-    const soraAbilities = await fetch ("/indexes/sora.json").then(function(response) { return response.json(); })
+    const soraActionAbilities = await fetch ("/indexes/sora.json").then(function(response) { return response.json(); })
+    const soraSupportAbilities = await fetch ("/indexes/sora_support.json").then(function(response) { return response.json(); })
     const donaldAbilities = await fetch ("/indexes/donald.json").then(function(response) { return response.json(); })
     const goofyAbilities = await fetch ("/indexes/goofy.json").then(function(response) { return response.json(); })
 
@@ -787,10 +788,21 @@ async function generate() {
     }
 
     //Seed Sora Abilities (WriteShort)
-    const soraAbilitiesAmount = Math.floor(random() * 75 + 5)
+    const soraActionAbilitiesAmount = Math.floor(random() * 25 + 5)
     let soraHex = 0x2544
-    for (let i = 0; i < soraAbilitiesAmount; i++) {
-        const ability = soraAbilities[Math.floor(random() * (soraAbilities.length - 1))]
+    for (let i = 0; i < soraActionAbilitiesAmount; i++) {
+        const ability = soraActionAbilities[Math.floor(random() * (soraActionAbilities.length - 1))]
+        if (usedSoraAbilities.value.includes(ability)) {
+            continue
+        }
+        usedSoraAbilities.value.push(ability)
+        luaContent+=`\nWriteShort(Save + ${soraHex}, ${ability.hex})`
+        soraHex += 2
+    }
+
+    const soraSupportAbilitiesAmount = Math.floor(random() * 31 + 5)
+    for (let i = 0; i < soraSupportAbilitiesAmount; i++) {
+        const ability = soraSupportAbilities[Math.floor(random() * (soraSupportAbilities.length - 1))]
         if (usedSoraAbilities.value.includes(ability)) {
             continue
         }
